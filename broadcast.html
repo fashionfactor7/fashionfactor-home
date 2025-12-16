@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broadcast Management | Fashion Factor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #333333;
+            --success-green: #4CAF50;
+            --error-red: #f44336;
+            --warning-orange: #ff9800;
+            --info-blue: #2196F3;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-dark: 0 8px 24px rgba(0,0,0,0.15);
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: var(--light-gray);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* ===== MOBILE NAVBAR ===== */
+        .mobile-navbar {
+            display: none;
+            background: var(--primary-black);
+            color: var(--primary-white);
+            padding: 15px 20px;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+        
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .mobile-nav-brand img {
+            height: 35px;
+            width: auto;
+        }
+        
+        .hamburger-menu {
+            background: none;
+            border: none;
+            color: var(--primary-white);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background: var(--primary-black);
+            color: var(--primary-white);
+            z-index: 1100;
+            transition: left var(--transition-normal);
+            overflow-y: auto;
+            padding-top: 70px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        }
+        
+        .mobile-sidebar.active {
+            left: 0;
+        }
+        
+        .mobile-sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1099;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .mobile-sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .mobile-user-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--dark-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .mobile-user-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .mobile-user-info p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .mobile-sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+        
+        .mobile-sidebar-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+            border-left: 3px solid transparent;
+        }
+        
+        .mobile-sidebar-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--primary-white);
+        }
+        
+        .mobile-sidebar-item i {
+            width: 24px;
+            font-size: 18px;
+        }
+        
+        .mobile-sidebar-item span {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        /* ===== DESKTOP NAVBAR ===== */
+        .desktop-navbar {
+            background: var(--primary-black);
+            color: var(--primary-white);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .nav-brand {
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--dark-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .action-button {
+            background: var(--dark-gray);
+            color: var(--primary-white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .action-button:hover {
+            background: #444;
+        }
+        
+        .action-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--primary-white);
+            border-radius: 8px;
+            box-shadow: var(--shadow-dark);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all var(--transition-fast);
+            z-index: 100;
+            overflow: hidden;
+        }
+        
+        .action-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(5px);
+        }
+        
+        .dropdown-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            color: var(--dark-gray);
+            text-decoration: none;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--light-gray);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: var(--medium-gray);
+            margin: 5px 0;
+        }
+        
+        /* ===== MAIN LAYOUT ===== */
+        .main-container {
+            display: flex;
+            flex: 1;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* ===== DESKTOP SIDEBAR ===== */
+        .desktop-sidebar {
+            width: 250px;
+            background: var(--primary-white);
+            border-right: 1px solid var(--medium-gray);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.05);
+        }
+        
+        .desktop-sidebar-header {
+            padding: 0 25px 25px;
+            border-bottom: 1px solid var(--medium-gray);
+            margin-bottom: 20px;
+        }
+        
+        .desktop-sidebar-header h2 {
+            font-size: 20px;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+        
+        .desktop-sidebar-menu {
+            list-style: none;
+            flex: 1;
+        }
+        
+        .desktop-sidebar-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--dark-gray);
+            text-decoration: none;
+            margin: 5px 0;
+            border-left: 3px solid transparent;
+        }
+        
+        .desktop-sidebar-item:hover {
+            background: var(--light-gray);
+            border-left-color: var(--dark-gray);
+            padding-left: 30px;
+        }
+        
+        .desktop-sidebar-item.active {
+            background: var(--light-gray);
+            border-left-color: var(--primary-black);
+            font-weight: 500;
+        }
+        
+        .desktop-sidebar-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+        
+        .desktop-sidebar-item span {
+            font-size: 15px;
+        }
+        
+        .desktop-sidebar-footer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--medium-gray);
+            margin-top: auto;
+        }
+        
+        /* ===== CONTENT AREA ===== */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-width: calc(100% - 250px);
+        }
+        
+        .dashboard-header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 32px;
+            color: var(--dark-gray);
+        }
+        
+        .dashboard-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        /* ===== CREATE BROADCAST FORM ===== */
+        .create-broadcast-form {
+            background: var(--primary-white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 40px;
+        }
+        
+        .form-section-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--dark-gray);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--medium-gray);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-gray);
+            font-size: 14px;
+        }
+        
+        .form-group label .required {
+            color: var(--error-red);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color var(--transition-fast);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-black);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .datetime-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .datetime-input input {
+            flex: 1;
+        }
+        
+        .schedule-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--medium-gray);
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--success-green);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* ===== BROADCAST GRID ===== */
+        .broadcasts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .broadcast-card {
+            background: var(--primary-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+        
+        .broadcast-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .broadcast-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .broadcast-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+        }
+        
+        .broadcast-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-green);
+        }
+        
+        .status-scheduled {
+            background: rgba(33, 150, 243, 0.1);
+            color: var(--info-blue);
+        }
+        
+        .status-draft {
+            background: rgba(158, 158, 158, 0.1);
+            color: #666;
+        }
+        
+        .broadcast-content {
+            padding: 20px;
+        }
+        
+        .broadcast-message {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            max-height: 120px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .broadcast-message.expanded {
+            max-height: none;
+            overflow: visible;
+        }
+        
+        .read-more {
+            color: var(--info-blue);
+            background: none;
+            border: none;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 5px 0;
+            display: block;
+            text-align: left;
+            margin-top: 5px;
+        }
+        
+        .broadcast-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light-gray);
+        }
+        
+        .broadcast-meta {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .broadcast-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+        }
+        
+        .edit-btn {
+            background: var(--info-blue);
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background: #1976D2;
+        }
+        
+        .delete-btn {
+            background: var(--error-red);
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background: #D32F2F;
+        }
+        
+        .send-btn {
+            background: var(--success-green);
+            color: white;
+        }
+        
+        .send-btn:hover {
+            background: #388E3C;
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary-black);
+            color: var(--primary-white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--dark-gray);
+        }
+        
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--medium-gray);
+        }
+        
+        .btn-success {
+            background: var(--success-green);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #388E3C;
+        }
+        
+        .btn-error {
+            background: var(--error-red);
+            color: white;
+        }
+        
+        .btn-error:hover {
+            background: #D32F2F;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        /* ===== MODALS ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--primary-white);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-dark);
+            transform: translateY(-20px);
+            transition: transform var(--transition-normal);
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 22px;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color var(--transition-fast);
+        }
+        
+        .close-modal:hover {
+            color: var(--dark-gray);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        /* ===== LOADING STATES ===== */
+        .loading-spinner {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-circle {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+        
+        /* ===== NOTIFICATIONS ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-white);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform var(--transition-normal);
+            max-width: 350px;
+        }
+        
+        .notification.active {
+            transform: translateX(0);
+        }
+        
+        .notification-success {
+            border-left: 4px solid var(--success-green);
+        }
+        
+        .notification-error {
+            border-left: 4px solid var(--error-red);
+        }
+        
+        .notification-icon {
+            font-size: 20px;
+        }
+        
+        .notification-success .notification-icon {
+            color: var(--success-green);
+        }
+        
+        .notification-error .notification-icon {
+            color: var(--error-red);
+        }
+        
+        .notification-text {
+            font-size: 14px;
+            color: var(--dark-gray);
+        }
+        
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--primary-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .empty-state-icon {
+            font-size: 64px;
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 24px;
+            color: var(--dark-gray);
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .desktop-navbar {
+                display: none;
+            }
+            
+            .mobile-navbar {
+                display: block;
+            }
+            
+            .desktop-sidebar {
+                display: none;
+            }
+            
+            .content-area {
+                max-width: 100%;
+                padding: 20px;
+            }
+            
+            .dashboard-header h1 {
+                font-size: 28px;
+            }
+            
+            .broadcasts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .broadcasts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .create-broadcast-form {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                max-width: 100%;
+                border-radius: 12px;
+            }
+            
+            .modal-header {
+                padding: 20px;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-footer {
+                padding: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .broadcast-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mobile-navbar {
+                padding: 12px 15px;
+            }
+            
+            .mobile-sidebar {
+                width: 100%;
+                left: -100%;
+            }
+            
+            .content-area {
+                padding: 15px;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .dashboard-header h1 {
+                font-size: 24px;
+            }
+            
+            .notification {
+                left: 15px;
+                right: 15px;
+                max-width: none;
+            }
+            
+            .broadcast-card {
+                margin-bottom: 20px;
+            }
+            
+            .broadcast-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mt-30 {
+            margin-top: 30px;
+        }
+        
+        /* ===== SCROLLBAR STYLING ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--medium-gray);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Navigation -->
+    <nav class="mobile-navbar">
+        <div class="mobile-nav-header">
+            <div class="mobile-nav-brand">
+                <img src="https://res.cloudinary.com/dxbfeespb/image/upload/v1765125485/IMG_0635-removebg-preview_eungpb.png" alt="Fashion Factor Logo">
+                <span>Broadcasts</span>
+            </div>
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay"></div>
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="mobile-sidebar-header">
+            <div class="mobile-user-avatar" id="mobileUserInitials">A</div>
+            <div class="mobile-user-info">
+                <h3 id="mobileAdminName">Admin User</h3>
+                <p>Administrator</p>
+            </div>
+        </div>
+        
+        <ul class="mobile-sidebar-menu">
+            <li class="mobile-sidebar-item" data-section="dashboard" onclick="window.location.href='dashboard.html'">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="analytics" onclick="window.location.href='analytics.html'">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="post-product" onclick="window.location.href='postproduct.html'">
+                <i class="fas fa-plus-circle"></i>
+                <span>Post Product</span>
+            </li>
+            <li class="mobile-sidebar-item active" data-section="broadcast" onclick="window.location.href='broadcast.html'">
+                <i class="fas fa-bullhorn"></i>
+                <span>Broadcast</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="subscribers" onclick="window.location.href='subscribers.html'">
+                <i class="fas fa-users"></i>
+                <span>Subscribers</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="orders" onclick="window.location.href='orders.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Orders</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="invoice" onclick="window.location.href='invoice.html'">
+                <i class="fas fa-file-invoice"></i>
+                <span>Invoice</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="schedule" onclick="window.location.href='schedule.html'">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule Post</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="chat" onclick="window.location.href='chat.html'">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </li>
+            <li class="mobile-sidebar-item" id="mobileCreateAdmin" onclick="window.location.href='dashboard.html'">
+                <i class="fas fa-user-plus"></i>
+                <span>Create Admin</span>
+            </li>
+            <li class="mobile-sidebar-item" id="mobileLogoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <nav class="desktop-navbar">
+        <div class="nav-brand">
+            <img src="https://res.cloudinary.com/dxbfeespb/image/upload/v1765125301/ChatGPT_Image_Dec_7_2025_05_27_38_PM_v2zepz.png" alt="Fashion Factor Logo">
+            <span>Broadcast Management</span>
+        </div>
+        <div class="nav-user">
+            <button class="action-button" id="actionButton">
+                <i class="fas fa-plus"></i>
+                <span>Quick Actions</span>
+            </button>
+            <div class="action-dropdown" id="actionDropdown">
+                <a href="postproduct.html" class="dropdown-item">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add New Product</span>
+                </a>
+                <a href="broadcast.html" class="dropdown-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Create Broadcast</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="broadcast.html" class="dropdown-item">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span>Send Broadcast</span>
+                </a>
+                <a href="schedule.html" class="dropdown-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Schedule Post</span>
+                </a>
+            </div>
+            <div class="user-avatar" id="userInitials">A</div>
+        </div>
+    </nav>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Desktop Sidebar -->
+        <aside class="desktop-sidebar">
+            <div class="desktop-sidebar-header">
+                <h2>Navigation</h2>
+            </div>
+            <ul class="desktop-sidebar-menu">
+                <li class="desktop-sidebar-item" data-section="dashboard" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="analytics" onclick="window.location.href='analytics.html'">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="post-product" onclick="window.location.href='postproduct.html'">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Post Product</span>
+                </li>
+                <li class="desktop-sidebar-item active" data-section="broadcast">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Broadcast</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="subscribers" onclick="window.location.href='subscribers.html'">
+                    <i class="fas fa-users"></i>
+                    <span>Subscribers</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="orders" onclick="window.location.href='orders.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="invoice" onclick="window.location.href='invoice.html'">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Invoice</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="schedule" onclick="window.location.href='schedule.html'">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Schedule Post</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="chat" onclick="window.location.href='chat.html'">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat</span>
+                </li>
+            </ul>
+            <div class="desktop-sidebar-footer">
+                <button class="btn btn-secondary" id="desktopLogoutBtn" style="width: 100%;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Content Area -->
+        <main class="content-area">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Broadcast Management</h1>
+                    <p>Create and manage broadcasts to your subscribers</p>
+                </div>
+                <button class="btn btn-primary" id="showCreateForm">
+                    <i class="fas fa-bullhorn"></i> Create Broadcast
+                </button>
+            </div>
+            
+            <!-- Create Broadcast Form -->
+            <section class="create-broadcast-form" id="createBroadcastForm">
+                <h2 class="form-section-title">Create New Broadcast</h2>
+                
+                <form id="broadcastForm">
+                    <div class="form-group">
+                        <label for="broadcastTitle">Broadcast Title <span class="required">*</span></label>
+                        <input type="text" id="broadcastTitle" class="form-control" placeholder="Enter broadcast title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="broadcastMessage">Message <span class="required">*</span></label>
+                        <textarea id="broadcastMessage" class="form-control" placeholder="Enter your broadcast message here..." required></textarea>
+                        <div class="form-help">Markdown is supported for formatting</div>
+                    </div>
+                    
+                    <div class="schedule-toggle mb-20">
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="scheduleToggle">
+                            <span class="toggle-slider"></span>
+                        </div>
+                        <label for="scheduleToggle">Schedule for later</label>
+                    </div>
+                    
+                    <div class="form-group hidden" id="scheduleSection">
+                        <label for="scheduledAt">Schedule Date & Time</label>
+                        <div class="datetime-input">
+                            <input type="datetime-local" id="scheduledAt" class="form-control">
+                        </div>
+                        <div class="form-help">Leave empty to send immediately</div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBroadcast">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBroadcast">
+                            <span id="submitButtonText">Create Broadcast</span>
+                            <span id="submitButtonSpinner" class="hidden">
+                                <i class="fas fa-spinner loading-spinner"></i> Creating...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <!-- Broadcasts Grid -->
+            <section class="broadcasts-section">
+                <h2 class="form-section-title">All Broadcasts</h2>
+                
+                <div id="broadcastsContainer">
+                    <!-- Broadcasts will be loaded here -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-state-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>No Broadcasts Yet</h3>
+                        <p>Start by creating your first broadcast using the form above.</p>
+                        <button class="btn btn-primary" id="addFirstBroadcast">
+                            <i class="fas fa-bullhorn"></i> Create First Broadcast
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Edit Broadcast Modal -->
+    <div class="modal-overlay" id="editBroadcastModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Broadcast</h2>
+                <button class="close-modal" id="closeEditModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editBroadcastForm">
+                    <input type="hidden" id="editBroadcastId">
+                    
+                    <div class="form-group">
+                        <label for="editBroadcastTitle">Broadcast Title <span class="required">*</span></label>
+                        <input type="text" id="editBroadcastTitle" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editBroadcastMessage">Message <span class="required">*</span></label>
+                        <textarea id="editBroadcastMessage" class="form-control" required></textarea>
+                    </div>
+                    
+                    <div class="schedule-toggle mb-20">
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="editScheduleToggle">
+                            <span class="toggle-slider"></span>
+                        </div>
+                        <label for="editScheduleToggle">Schedule for later</label>
+                    </div>
+                    
+                    <div class="form-group hidden" id="editScheduleSection">
+                        <label for="editScheduledAt">Schedule Date & Time</label>
+                        <div class="datetime-input">
+                            <input type="datetime-local" id="editScheduledAt" class="form-control">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                <button type="submit" form="editBroadcastForm" class="btn btn-primary" id="updateBroadcast">
+                    <span id="updateButtonText">Update Broadcast</span>
+                    <span id="updateButtonSpinner" class="hidden">
+                        <i class="fas fa-spinner loading-spinner"></i> Updating...
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteBroadcastModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Delete Broadcast</h2>
+                <button class="close-modal" id="closeDeleteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <div class="mb-20">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 64px; color: var(--warning-orange);"></i>
+                    </div>
+                    <h3 class="mb-20">Are you sure?</h3>
+                    <p class="mb-30">This will permanently delete the broadcast. This action cannot be undone.</p>
+                    <input type="hidden" id="deleteBroadcastId">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                <button type="button" class="btn btn-error" id="confirmDelete">
+                    <span id="deleteButtonText">Delete Broadcast</span>
+                    <span id="deleteButtonSpinner" class="hidden">
+                        <i class="fas fa-spinner loading-spinner"></i> Deleting...
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Send Broadcast Modal -->
+    <div class="modal-overlay" id="sendBroadcastModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Send Broadcast</h2>
+                <button class="close-modal" id="closeSendModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <div class="mb-20">
+                        <i class="fas fa-paper-plane" style="font-size: 64px; color: var(--info-blue);"></i>
+                    </div>
+                    <h3 class="mb-20" id="sendBroadcastTitle">Send Broadcast Now?</h3>
+                    <p class="mb-30">This will send the broadcast immediately to all subscribers. Are you sure you want to proceed?</p>
+                    <input type="hidden" id="sendBroadcastId">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelSend">Cancel</button>
+                <button type="button" class="btn btn-success" id="confirmSend">
+                    <span id="sendButtonText">Send Now</span>
+                    <span id="sendButtonSpinner" class="hidden">
+                        <i class="fas fa-spinner loading-spinner"></i> Sending...
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-circle"></div>
+    </div>
+    
+    <!-- Notifications -->
+    <div class="notification" id="successNotification">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-text" id="successNotificationText">
+            Operation completed successfully!
+        </div>
+    </div>
+    
+    <div class="notification" id="errorNotification">
+        <div class="notification-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="notification-text" id="errorNotificationText">
+            An error occurred. Please try again.
+        </div>
+    </div>
+    
+    <script>
+        // ==============================================
+        // API CONFIGURATION
+        // ==============================================
+        const API_CONFIG = {
+            BASE_URL: "https://fashionfactor.onrender.com",
+            BROADCASTS_ENDPOINT: "/broadcasts",
+            TIMEOUT: 30000
+        };
+        
+        // ==============================================
+        // DOM ELEMENTS
+        // ==============================================
+        // Mobile Elements
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const mobileSidebar = document.getElementById('mobileSidebar');
+        const mobileSidebarOverlay = document.getElementById('mobileSidebarOverlay');
+        const mobileUserInitials = document.getElementById('mobileUserInitials');
+        const mobileAdminName = document.getElementById('mobileAdminName');
+        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+        
+        // Desktop Elements
+        const actionButton = document.getElementById('actionButton');
+        const actionDropdown = document.getElementById('actionDropdown');
+        const userInitials = document.getElementById('userInitials');
+        const desktopLogoutBtn = document.getElementById('desktopLogoutBtn');
+        
+        // Form Elements
+        const createBroadcastForm = document.getElementById('createBroadcastForm');
+        const broadcastForm = document.getElementById('broadcastForm');
+        const broadcastTitle = document.getElementById('broadcastTitle');
+        const broadcastMessage = document.getElementById('broadcastMessage');
+        const scheduleToggle = document.getElementById('scheduleToggle');
+        const scheduleSection = document.getElementById('scheduleSection');
+        const scheduledAt = document.getElementById('scheduledAt');
+        const showCreateForm = document.getElementById('showCreateForm');
+        const cancelBroadcast = document.getElementById('cancelBroadcast');
+        const submitBroadcast = document.getElementById('submitBroadcast');
+        const submitButtonText = document.getElementById('submitButtonText');
+        const submitButtonSpinner = document.getElementById('submitButtonSpinner');
+        const addFirstBroadcast = document.getElementById('addFirstBroadcast');
+        
+        // Broadcasts Container
+        const broadcastsContainer = document.getElementById('broadcastsContainer');
+        const emptyState = document.getElementById('emptyState');
+        
+        // Edit Modal Elements
+        const editBroadcastModal = document.getElementById('editBroadcastModal');
+        const closeEditModal = document.getElementById('closeEditModal');
+        const editBroadcastForm = document.getElementById('editBroadcastForm');
+        const editBroadcastId = document.getElementById('editBroadcastId');
+        const editBroadcastTitle = document.getElementById('editBroadcastTitle');
+        const editBroadcastMessage = document.getElementById('editBroadcastMessage');
+        const editScheduleToggle = document.getElementById('editScheduleToggle');
+        const editScheduleSection = document.getElementById('editScheduleSection');
+        const editScheduledAt = document.getElementById('editScheduledAt');
+        const cancelEdit = document.getElementById('cancelEdit');
+        const updateBroadcast = document.getElementById('updateBroadcast');
+        const updateButtonText = document.getElementById('updateButtonText');
+        const updateButtonSpinner = document.getElementById('updateButtonSpinner');
+        
+        // Delete Modal Elements
+        const deleteBroadcastModal = document.getElementById('deleteBroadcastModal');
+        const closeDeleteModal = document.getElementById('closeDeleteModal');
+        const deleteBroadcastId = document.getElementById('deleteBroadcastId');
+        const cancelDelete = document.getElementById('cancelDelete');
+        const confirmDelete = document.getElementById('confirmDelete');
+        const deleteButtonText = document.getElementById('deleteButtonText');
+        const deleteButtonSpinner = document.getElementById('deleteButtonSpinner');
+        
+        // Send Modal Elements
+        const sendBroadcastModal = document.getElementById('sendBroadcastModal');
+        const closeSendModal = document.getElementById('closeSendModal');
+        const sendBroadcastId = document.getElementById('sendBroadcastId');
+        const sendBroadcastTitle = document.getElementById('sendBroadcastTitle');
+        const cancelSend = document.getElementById('cancelSend');
+        const confirmSend = document.getElementById('confirmSend');
+        const sendButtonText = document.getElementById('sendButtonText');
+        const sendButtonSpinner = document.getElementById('sendButtonSpinner');
+        
+        // Loading & Notifications
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const successNotification = document.getElementById('successNotification');
+        const errorNotification = document.getElementById('errorNotification');
+        const successNotificationText = document.getElementById('successNotificationText');
+        const errorNotificationText = document.getElementById('errorNotificationText');
+        
+        // ==============================================
+        // STATE VARIABLES
+        // ==============================================
+        let broadcasts = [];
+        let inactivityTimer;
+        let dropdownTimeout;
+        
+        // ==============================================
+        // INITIALIZATION
+        // ==============================================
+        function initBroadcastPage() {
+            // Check authentication
+            if (!checkAuth()) {
+                return;
+            }
+            
+            // Load admin info
+            loadAdminInfo();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Load broadcasts
+            loadBroadcasts();
+            
+            // Setup datetime input for tomorrow by default
+            setupDateTimeInputs();
+            
+            // Setup inactivity timer
+            setupInactivityTimer();
+        }
+        
+        // ==============================================
+        // AUTHENTICATION FUNCTIONS
+        // ==============================================
+        function checkAuth() {
+            const token = localStorage.getItem('adminToken');
+            if (!token) {
+                window.location.href = 'adminlogin.html';
+                return false;
+            }
+            
+            const timestamp = localStorage.getItem('tokenTimestamp');
+            if (timestamp) {
+                const hoursSinceLogin = (Date.now() - parseInt(timestamp)) / (1000 * 60 * 60);
+                if (hoursSinceLogin > 24) {
+                    localStorage.clear();
+                    window.location.href = 'adminlogin.html';
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        function loadAdminInfo() {
+            const adminInfo = localStorage.getItem('adminInfo');
+            if (adminInfo) {
+                try {
+                    const admin = JSON.parse(adminInfo);
+                    const name = admin.name || 'Admin';
+                    
+                    // Set user initials
+                    if (name) {
+                        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+                        const displayInitials = initials.substring(0, 2);
+                        userInitials.textContent = displayInitials;
+                        mobileUserInitials.textContent = displayInitials;
+                        mobileAdminName.textContent = name;
+                    }
+                } catch (e) {
+                    console.error('Error parsing admin info:', e);
+                }
+            }
+        }
+        
+        // ==============================================
+        // EVENT LISTENERS SETUP
+        // ==============================================
+        function setupEventListeners() {
+            // Mobile sidebar toggle
+            hamburgerMenu.addEventListener('click', toggleMobileSidebar);
+            mobileSidebarOverlay.addEventListener('click', closeMobileSidebar);
+            
+            // Desktop action dropdown
+            actionButton.addEventListener('click', toggleActionDropdown);
+            actionButton.addEventListener('mouseenter', showActionDropdown);
+            actionButton.addEventListener('mouseleave', () => {
+                dropdownTimeout = setTimeout(hideActionDropdown, 300);
+            });
+            
+            actionDropdown.addEventListener('mouseenter', () => {
+                clearTimeout(dropdownTimeout);
+            });
+            
+            actionDropdown.addEventListener('mouseleave', hideActionDropdown);
+            
+            // Schedule toggles
+            scheduleToggle.addEventListener('change', toggleScheduleSection);
+            editScheduleToggle.addEventListener('change', toggleEditScheduleSection);
+            
+            // Form submission
+            broadcastForm.addEventListener('submit', handleCreateBroadcast);
+            editBroadcastForm.addEventListener('submit', handleUpdateBroadcast);
+            
+            // Button events
+            showCreateForm.addEventListener('click', () => {
+                createBroadcastForm.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            cancelBroadcast.addEventListener('click', resetForm);
+            addFirstBroadcast.addEventListener('click', () => {
+                createBroadcastForm.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Modal controls
+            closeEditModal.addEventListener('click', closeEditModalFunc);
+            cancelEdit.addEventListener('click', closeEditModalFunc);
+            editBroadcastModal.addEventListener('click', (e) => {
+                if (e.target === editBroadcastModal) closeEditModalFunc();
+            });
+            
+            closeDeleteModal.addEventListener('click', closeDeleteModalFunc);
+            cancelDelete.addEventListener('click', closeDeleteModalFunc);
+            deleteBroadcastModal.addEventListener('click', (e) => {
+                if (e.target === deleteBroadcastModal) closeDeleteModalFunc();
+            });
+            
+            confirmDelete.addEventListener('click', handleDeleteBroadcast);
+            
+            closeSendModal.addEventListener('click', closeSendModalFunc);
+            cancelSend.addEventListener('click', closeSendModalFunc);
+            sendBroadcastModal.addEventListener('click', (e) => {
+                if (e.target === sendBroadcastModal) closeSendModalFunc();
+            });
+            
+            confirmSend.addEventListener('click', handleSendBroadcast);
+            
+            // Logout buttons
+            desktopLogoutBtn.addEventListener('click', handleLogout);
+            mobileLogoutBtn.addEventListener('click', () => {
+                closeMobileSidebar();
+                handleLogout();
+            });
+            
+            // Escape key for modals
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (editBroadcastModal.classList.contains('active')) {
+                        closeEditModalFunc();
+                    }
+                    if (deleteBroadcastModal.classList.contains('active')) {
+                        closeDeleteModalFunc();
+                    }
+                    if (sendBroadcastModal.classList.contains('active')) {
+                        closeSendModalFunc();
+                    }
+                    if (mobileSidebar.classList.contains('active')) {
+                        closeMobileSidebar();
+                    }
+                    hideActionDropdown();
+                }
+            });
+        }
+        
+        function setupDateTimeInputs() {
+            // Set default datetime to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().slice(0, 16);
+            scheduledAt.value = tomorrowStr;
+            editScheduledAt.value = tomorrowStr;
+        }
+        
+        // ==============================================
+        // SCHEDULE TOGGLE FUNCTIONS
+        // ==============================================
+        function toggleScheduleSection() {
+            if (scheduleToggle.checked) {
+                scheduleSection.classList.remove('hidden');
+            } else {
+                scheduleSection.classList.add('hidden');
+                scheduledAt.value = '';
+            }
+        }
+        
+        function toggleEditScheduleSection() {
+            if (editScheduleToggle.checked) {
+                editScheduleSection.classList.remove('hidden');
+            } else {
+                editScheduleSection.classList.add('hidden');
+                editScheduledAt.value = '';
+            }
+        }
+        
+        // ==============================================
+        // BROADCAST CRUD OPERATIONS
+        // ==============================================
+        async function loadBroadcasts() {
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}`);
+                if (!response.ok) throw new Error('Failed to load broadcasts');
+                
+                broadcasts = await response.json();
+                renderBroadcasts();
+            } catch (error) {
+                console.error('Error loading broadcasts:', error);
+                showNotification('Failed to load broadcasts', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        function renderBroadcasts() {
+            if (broadcasts.length === 0) {
+                broadcastsContainer.innerHTML = emptyState.outerHTML;
+                const newEmptyState = broadcastsContainer.querySelector('#emptyState');
+                newEmptyState.querySelector('#addFirstBroadcast').addEventListener('click', () => {
+                    createBroadcastForm.scrollIntoView({ behavior: 'smooth' });
+                });
+                return;
+            }
+            
+            broadcastsContainer.innerHTML = '';
+            
+            const broadcastsGrid = document.createElement('div');
+            broadcastsGrid.className = 'broadcasts-grid';
+            
+            broadcasts.forEach(broadcast => {
+                const broadcastCard = createBroadcastCard(broadcast);
+                broadcastsGrid.appendChild(broadcastCard);
+            });
+            
+            broadcastsContainer.appendChild(broadcastsGrid);
+        }
+        
+        function createBroadcastCard(broadcast) {
+            const card = document.createElement('div');
+            card.className = 'broadcast-card';
+            
+            // Determine status and date display
+            const now = new Date();
+            const scheduledDate = broadcast.scheduledAt ? new Date(broadcast.scheduledAt) : null;
+            let status = 'draft';
+            let statusText = 'Draft';
+            let dateDisplay = formatDate(broadcast.createdAt);
+            
+            if (broadcast.isActive) {
+                if (scheduledDate && scheduledDate > now) {
+                    status = 'scheduled';
+                    statusText = `Scheduled for ${formatDateTime(scheduledDate)}`;
+                    dateDisplay = formatDate(scheduledDate);
+                } else {
+                    status = 'active';
+                    statusText = 'Active';
+                }
+            }
+            
+            // Truncate message for preview
+            const messagePreview = broadcast.message.length > 150 
+                ? broadcast.message.substring(0, 150) + '...'
+                : broadcast.message;
+            
+            card.innerHTML = `
+                <div class="broadcast-header">
+                    <div>
+                        <h3 class="broadcast-title">${broadcast.title}</h3>
+                        <span class="broadcast-status status-${status}">
+                            <i class="fas fa-circle" style="font-size: 8px;"></i>
+                            ${statusText}
+                        </span>
+                    </div>
+                </div>
+                <div class="broadcast-content">
+                    <div class="broadcast-message" id="message-${broadcast.id}">
+                        ${messagePreview}
+                    </div>
+                    ${broadcast.message.length > 150 ? 
+                        `<button class="read-more" data-id="${broadcast.id}">Read more</button>` : 
+                        ''
+                    }
+                </div>
+                <div class="broadcast-footer">
+                    <div class="broadcast-meta">
+                        <div class="meta-item">
+                            <i class="far fa-calendar"></i>
+                            <span>${dateDisplay}</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="far fa-clock"></i>
+                            <span>${formatTime(broadcast.createdAt)}</span>
+                        </div>
+                    </div>
+                    <div class="broadcast-actions">
+                        ${scheduledDate && scheduledDate > now ? 
+                            `<button class="action-btn send-btn" data-id="${broadcast.id}" title="Send now">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>` : 
+                            ''
+                        }
+                        <button class="action-btn edit-btn" data-id="${broadcast.id}" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn" data-id="${broadcast.id}" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners
+            const readMoreBtn = card.querySelector('.read-more');
+            if (readMoreBtn) {
+                readMoreBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const messageElement = card.querySelector(`#message-${broadcast.id}`);
+                    if (messageElement.classList.contains('expanded')) {
+                        messageElement.classList.remove('expanded');
+                        readMoreBtn.textContent = 'Read more';
+                        messageElement.innerHTML = messagePreview;
+                    } else {
+                        messageElement.classList.add('expanded');
+                        readMoreBtn.textContent = 'Read less';
+                        messageElement.innerHTML = broadcast.message;
+                    }
+                });
+            }
+            
+            card.querySelector('.edit-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openEditModal(broadcast.id);
+            });
+            
+            card.querySelector('.delete-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openDeleteModal(broadcast.id);
+            });
+            
+            const sendBtn = card.querySelector('.send-btn');
+            if (sendBtn) {
+                sendBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openSendModal(broadcast.id, broadcast.title);
+                });
+            }
+            
+            return card;
+        }
+        
+        async function handleCreateBroadcast(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateBroadcastForm()) return;
+            
+            // Show loading state
+            submitButtonText.classList.add('hidden');
+            submitButtonSpinner.classList.remove('hidden');
+            submitBroadcast.disabled = true;
+            
+            try {
+                const broadcastData = {
+                    title: broadcastTitle.value.trim(),
+                    message: broadcastMessage.value.trim(),
+                    scheduledAt: scheduleToggle.checked && scheduledAt.value ? scheduledAt.value : null
+                };
+                
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(broadcastData)
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to create broadcast');
+                }
+                
+                const result = await response.json();
+                
+                showNotification('Broadcast created successfully!', 'success');
+                resetForm();
+                loadBroadcasts();
+                
+            } catch (error) {
+                console.error('Error creating broadcast:', error);
+                showNotification(error.message || 'Failed to create broadcast', 'error');
+            } finally {
+                // Reset button state
+                submitButtonText.classList.remove('hidden');
+                submitButtonSpinner.classList.add('hidden');
+                submitBroadcast.disabled = false;
+            }
+        }
+        
+        async function openEditModal(broadcastId) {
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}/${broadcastId}`);
+                if (!response.ok) throw new Error('Failed to load broadcast');
+                
+                const broadcast = await response.json();
+                
+                // Populate form
+                editBroadcastId.value = broadcast.id;
+                editBroadcastTitle.value = broadcast.title;
+                editBroadcastMessage.value = broadcast.message;
+                
+                // Handle schedule
+                if (broadcast.scheduledAt) {
+                    const scheduledDate = new Date(broadcast.scheduledAt);
+                    if (scheduledDate > new Date()) {
+                        editScheduleToggle.checked = true;
+                        editScheduledAt.value = scheduledDate.toISOString().slice(0, 16);
+                        editScheduleSection.classList.remove('hidden');
+                    }
+                }
+                
+                // Open modal
+                editBroadcastModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+            } catch (error) {
+                console.error('Error loading broadcast:', error);
+                showNotification('Failed to load broadcast', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        function closeEditModalFunc() {
+            editBroadcastModal.classList.remove('active');
+            document.body.style.overflow = '';
+            editBroadcastForm.reset();
+            editScheduleToggle.checked = false;
+            editScheduleSection.classList.add('hidden');
+        }
+        
+        async function handleUpdateBroadcast(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            updateButtonText.classList.add('hidden');
+            updateButtonSpinner.classList.remove('hidden');
+            updateBroadcast.disabled = true;
+            
+            try {
+                const broadcastId = editBroadcastId.value;
+                const broadcastData = {
+                    title: editBroadcastTitle.value.trim(),
+                    message: editBroadcastMessage.value.trim(),
+                    scheduledAt: editScheduleToggle.checked && editScheduledAt.value ? editScheduledAt.value : null
+                };
+                
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}/${broadcastId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(broadcastData)
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to update broadcast');
+                }
+                
+                showNotification('Broadcast updated successfully!', 'success');
+                closeEditModalFunc();
+                loadBroadcasts();
+                
+            } catch (error) {
+                console.error('Error updating broadcast:', error);
+                showNotification(error.message || 'Failed to update broadcast', 'error');
+            } finally {
+                // Reset button state
+                updateButtonText.classList.remove('hidden');
+                updateButtonSpinner.classList.add('hidden');
+                updateBroadcast.disabled = false;
+            }
+        }
+        
+        function openDeleteModal(broadcastId) {
+            deleteBroadcastId.value = broadcastId;
+            deleteBroadcastModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeDeleteModalFunc() {
+            deleteBroadcastModal.classList.remove('active');
+            document.body.style.overflow = '';
+            deleteBroadcastId.value = '';
+        }
+        
+        async function handleDeleteBroadcast() {
+            // Show loading state
+            deleteButtonText.classList.add('hidden');
+            deleteButtonSpinner.classList.remove('hidden');
+            confirmDelete.disabled = true;
+            
+            try {
+                const broadcastId = deleteBroadcastId.value;
+                const token = localStorage.getItem('adminToken');
+                
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}/${broadcastId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to delete broadcast');
+                }
+                
+                showNotification('Broadcast deleted successfully!', 'success');
+                closeDeleteModalFunc();
+                loadBroadcasts();
+                
+            } catch (error) {
+                console.error('Error deleting broadcast:', error);
+                showNotification(error.message || 'Failed to delete broadcast', 'error');
+            } finally {
+                // Reset button state
+                deleteButtonText.classList.remove('hidden');
+                deleteButtonSpinner.classList.add('hidden');
+                confirmDelete.disabled = false;
+            }
+        }
+        
+        function openSendModal(broadcastId, broadcastTitleText) {
+            sendBroadcastId.value = broadcastId;
+            sendBroadcastTitle.textContent = `Send "${broadcastTitleText}" now?`;
+            sendBroadcastModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeSendModalFunc() {
+            sendBroadcastModal.classList.remove('active');
+            document.body.style.overflow = '';
+            sendBroadcastId.value = '';
+        }
+        
+        async function handleSendBroadcast() {
+            // Show loading state
+            sendButtonText.classList.add('hidden');
+            sendButtonSpinner.classList.remove('hidden');
+            confirmSend.disabled = true;
+            
+            try {
+                const broadcastId = sendBroadcastId.value;
+                // Note: You'll need to add a send endpoint in your backend
+                // For now, we'll update the broadcast to remove scheduled time
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}/${broadcastId}/send`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to send broadcast');
+                }
+                
+                showNotification('Broadcast sent successfully!', 'success');
+                closeSendModalFunc();
+                loadBroadcasts();
+                
+            } catch (error) {
+                console.error('Error sending broadcast:', error);
+                showNotification(error.message || 'Failed to send broadcast', 'error');
+            } finally {
+                // Reset button state
+                sendButtonText.classList.remove('hidden');
+                sendButtonSpinner.classList.add('hidden');
+                confirmSend.disabled = false;
+            }
+        }
+        
+        // ==============================================
+        // FORM VALIDATION
+        // ==============================================
+        function validateBroadcastForm() {
+            const title = broadcastTitle.value.trim();
+            const message = broadcastMessage.value.trim();
+            
+            if (!title) {
+                showNotification('Broadcast title is required', 'error');
+                return false;
+            }
+            
+            if (!message) {
+                showNotification('Message is required', 'error');
+                return false;
+            }
+            
+            if (scheduleToggle.checked && scheduledAt.value) {
+                const selectedDate = new Date(scheduledAt.value);
+                const now = new Date();
+                if (selectedDate <= now) {
+                    showNotification('Schedule date must be in the future', 'error');
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        function resetForm() {
+            broadcastForm.reset();
+            scheduleToggle.checked = false;
+            scheduleSection.classList.add('hidden');
+            scheduledAt.value = '';
+        }
+        
+        // ==============================================
+        // DATE FORMATTING FUNCTIONS
+        // ==============================================
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+        
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        function formatDateTime(date) {
+            const formattedDate = formatDate(date);
+            const formattedTime = formatTime(date);
+            return `${formattedDate} at ${formattedTime}`;
+        }
+        
+        // ==============================================
+        // MOBILE SIDEBAR FUNCTIONS
+        // ==============================================
+        function toggleMobileSidebar() {
+            mobileSidebar.classList.toggle('active');
+            mobileSidebarOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileSidebar.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        function closeMobileSidebar() {
+            mobileSidebar.classList.remove('active');
+            mobileSidebarOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // ==============================================
+        // DESKTOP DROPDOWN FUNCTIONS
+        // ==============================================
+        function toggleActionDropdown() {
+            actionDropdown.classList.toggle('active');
+        }
+        
+        function showActionDropdown() {
+            clearTimeout(dropdownTimeout);
+            actionDropdown.classList.add('active');
+        }
+        
+        function hideActionDropdown() {
+            actionDropdown.classList.remove('active');
+        }
+        
+        // ==============================================
+        // NOTIFICATION FUNCTIONS
+        // ==============================================
+        function showNotification(message, type = 'success') {
+            const notification = type === 'success' ? successNotification : errorNotification;
+            const textElement = type === 'success' ? successNotificationText : errorNotificationText;
+            
+            textElement.textContent = message;
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 5000);
+        }
+        
+        function showLoading(show) {
+            if (show) {
+                loadingOverlay.classList.add('active');
+            } else {
+                loadingOverlay.classList.remove('active');
+            }
+        }
+        
+        // ==============================================
+        // LOGOUT FUNCTION
+        // ==============================================
+        function handleLogout() {
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('tokenTimestamp');
+            localStorage.removeItem('adminInfo');
+            
+            window.location.href = 'adminlogin.html';
+        }
+        
+        // ==============================================
+        // INACTIVITY TIMER
+        // ==============================================
+        function setupInactivityTimer() {
+            resetInactivityTimer();
+            
+            ['click', 'mousemove', 'keypress', 'scroll', 'touchstart'].forEach(event => {
+                document.addEventListener(event, resetInactivityTimer);
+            });
+        }
+        
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                showNotification('Session inactive for 30 minutes. Logging out...', 'error');
+                setTimeout(handleLogout, 2000);
+            }, 30 * 60 * 1000); // 30 minutes
+        }
+        
+        // ==============================================
+        // INITIALIZE
+        // ==============================================
+        document.addEventListener('DOMContentLoaded', initBroadcastPage);
+    </script>
+</body>
+</html>

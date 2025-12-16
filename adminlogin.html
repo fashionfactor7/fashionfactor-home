@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Fashion Factor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000000;
+            transition: background-color 2s ease;
+            padding: 20px;
+            position: relative;
+        }
+        
+        body.white-bg {
+            background-color: #ffffff;
+        }
+        
+        .scroll-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        
+        .scroll-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            min-height: min-content;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+            flex-shrink: 0;
+        }
+        
+        .logo {
+            max-width: 160px;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .login-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 35px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .white-bg .login-box {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-box:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .white-bg .login-box:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .login-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+        
+        .white-bg .login-title {
+            color: #000000;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 15px;
+        }
+        
+        .white-bg .form-group label {
+            color: #000000;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        
+        .white-bg .input-field {
+            background: rgba(0, 0, 0, 0.05);
+            border: 2px solid rgba(0, 0, 0, 0.2);
+            color: #000000;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: white;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+        }
+        
+        .white-bg .input-field:focus {
+            border-color: #000000;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+            z-index: 2;
+        }
+        
+        .white-bg .toggle-password {
+            color: rgba(0, 0, 0, 0.7);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #000000, #333333);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .white-bg .login-btn {
+            background: linear-gradient(to right, #000000, #333333);
+            color: white;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(to right, #333333, #000000);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Loading overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-content {
+            text-align: center;
+            position: relative;
+        }
+        
+        .loading-circle-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .loading-logo-inside-circle {
+            position: absolute;
+            max-width: 70px;
+            height: auto;
+            z-index: 2;
+        }
+        
+        .loading-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .circle-path {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+        }
+        
+        .circle-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+        
+        .circle-progress {
+            stroke: white;
+            stroke-dasharray: 628;
+            stroke-dashoffset: 628;
+            animation: circleAnimation 2s ease-out forwards;
+        }
+        
+        @keyframes circleAnimation {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        
+        /* Success message */
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: -400px;
+            background: linear-gradient(to right, #000000, #333333);
+            color: white;
+            padding: 16px 22px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            transition: right 0.5s ease;
+            max-width: 320px;
+        }
+        
+        .success-message.active {
+            right: 20px;
+        }
+        
+        .success-icon {
+            font-size: 22px;
+            margin-right: 12px;
+            color: #4CAF50;
+        }
+        
+        .success-text {
+            font-weight: 500;
+            font-size: 15px;
+        }
+        
+        /* Error message */
+        .error-message {
+            position: fixed;
+            top: 20px;
+            left: -400px;
+            background: linear-gradient(to right, #8B0000, #B22222);
+            color: white;
+            padding: 16px 22px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            transition: left 0.5s ease;
+            max-width: 320px;
+        }
+        
+        .error-message.active {
+            left: 20px;
+        }
+        
+        .error-icon {
+            font-size: 22px;
+            margin-right: 12px;
+            color: #FF6B6B;
+        }
+        
+        .error-text {
+            font-weight: 500;
+            font-size: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            padding: 10px 0;
+            flex-shrink: 0;
+        }
+        
+        .white-bg .footer {
+            color: rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Background transition elements */
+        .bg-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .black-bg {
+            background-color: #000000;
+            opacity: 1;
+            transition: opacity 2s ease;
+        }
+        
+        .white-bg .black-bg {
+            opacity: 0;
+        }
+        
+        .white-bg-element {
+            background-color: #ffffff;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        
+        .white-bg .white-bg-element {
+            opacity: 1;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+                height: auto;
+                min-height: 100vh;
+                display: block;
+            }
+            
+            .scroll-container {
+                height: 100vh;
+                padding: 15px;
+                align-items: flex-start;
+                padding-top: 20px;
+            }
+            
+            .container {
+                padding: 10px;
+                max-width: 100%;
+            }
+            
+            .logo-container {
+                margin-bottom: 25px;
+            }
+            
+            .logo {
+                max-width: 140px;
+            }
+            
+            .login-box {
+                padding: 25px 20px;
+                border-radius: 16px;
+            }
+            
+            .login-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .form-group {
+                margin-bottom: 18px;
+            }
+            
+            .input-field {
+                padding: 13px 16px;
+                font-size: 16px; /* Larger font for mobile touch */
+            }
+            
+            .login-btn {
+                padding: 14px;
+                font-size: 16px;
+            }
+            
+            .footer {
+                margin-top: 20px;
+                font-size: 12px;
+            }
+            
+            .loading-circle-container {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .loading-circle {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .loading-logo-inside-circle {
+                max-width: 60px;
+            }
+            
+            .circle-progress {
+                stroke-dasharray: 565;
+                stroke-dashoffset: 565;
+            }
+            
+            .success-message,
+            .error-message {
+                max-width: calc(100% - 40px);
+                padding: 14px 18px;
+                top: 15px;
+            }
+            
+            .success-icon,
+            .error-icon {
+                font-size: 20px;
+                margin-right: 10px;
+            }
+            
+            .success-text,
+            .error-text {
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .scroll-container {
+                padding: 10px;
+            }
+            
+            .logo {
+                max-width: 120px;
+            }
+            
+            .login-box {
+                padding: 22px 18px;
+            }
+            
+            .login-title {
+                font-size: 22px;
+            }
+            
+            .input-field {
+                padding: 12px 14px;
+            }
+            
+            .toggle-password {
+                right: 12px;
+            }
+            
+            .loading-circle-container {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .loading-circle {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .loading-logo-inside-circle {
+                max-width: 50px;
+            }
+            
+            .circle-progress {
+                stroke-dasharray: 502;
+                stroke-dashoffset: 502;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .scroll-container {
+                align-items: flex-start;
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+            
+            .logo-container {
+                margin-bottom: 20px;
+            }
+            
+            .logo {
+                max-width: 120px;
+            }
+            
+            .login-box {
+                padding: 20px 18px;
+            }
+            
+            .login-title {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+            
+            .form-group {
+                margin-bottom: 15px;
+            }
+            
+            .footer {
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .scroll-container {
+                padding-top: 20px;
+                padding-bottom: 20px;
+            }
+            
+            .logo-container {
+                margin-bottom: 15px;
+            }
+            
+            .logo {
+                max-width: 100px;
+            }
+            
+            .login-box {
+                padding: 18px 16px;
+            }
+            
+            .login-title {
+                font-size: 20px;
+                margin-bottom: 12px;
+            }
+            
+            .form-group {
+                margin-bottom: 12px;
+            }
+            
+            .input-field {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+            
+            .login-btn {
+                padding: 12px;
+                font-size: 15px;
+            }
+        }
+        
+        /* Prevent zoom on iOS input focus */
+        @media screen and (max-width: 768px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .login-btn:hover {
+                transform: none;
+            }
+            
+            .logo:hover {
+                transform: none;
+            }
+            
+            .login-box:hover {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            }
+            
+            .white-bg .login-box:hover {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            }
+            
+            .input-field:focus {
+                transform: scale(1.02);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background transition elements -->
+    <div class="bg-transition black-bg"></div>
+    <div class="bg-transition white-bg-element"></div>
+    
+    <div class="scroll-container">
+        <div class="container">
+            <div class="logo-container">
+                <!-- Logo will be dynamically set based on background -->
+                <img id="brandLogo" class="logo" src="" alt="Fashion Factor Logo">
+            </div>
+            
+            <div class="login-box">
+                <h1 class="login-title">Admin Login</h1>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="input-field" placeholder="admin@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-container">
+                            <input type="password" id="password" class="input-field" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="login-btn" id="loginButton">
+                        <span id="buttonText">Login to Dashboard</span>
+                        <div id="buttonSpinner" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Authenticating...
+                        </div>
+                    </button>
+                </form>
+                
+                <div class="footer">
+                    <p>© <span id="currentYear"></span> Fashion Factor. Admin access only.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-circle-container">
+                <img id="loadingLogo" class="loading-logo-inside-circle" src="" alt="Loading Logo">
+                <div class="loading-circle">
+                    <svg width="200" height="200" viewBox="0 0 200 200">
+                        <circle class="circle-path circle-bg" cx="100" cy="100" r="95"></circle>
+                        <circle class="circle-path circle-progress" cx="100" cy="100" r="95"></circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="success-text">
+            Login successful! Redirecting to dashboard...
+        </div>
+    </div>
+    
+    <!-- Error message -->
+    <div class="error-message" id="errorMessage">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error-text" id="errorText">
+            Login failed. Please try again.
+        </div>
+    </div>
+    
+    <script>
+        // ==============================================
+        // CONFIGURATION SECTION - USING YOUR ACTUAL LOGOS
+        // ==============================================
+        
+        // Your logo links from Cloudinary
+        const BLACK_LOGO_URL = "https://res.cloudinary.com/dxbfeespb/image/upload/v1765125301/ChatGPT_Image_Dec_7_2025_05_27_38_PM_v2zepz.png";
+        const WHITE_LOGO_URL = "https://res.cloudinary.com/dxbfeespb/image/upload/v1765125485/IMG_0635-removebg-preview_eungpb.png";
+        
+        // API Configuration for your localhost:5000
+        const API_CONFIG = {
+            BASE_URL: "https://fashionfactor.onrender.com",
+            LOGIN_ENDPOINT: "/auth/login",
+            TIMEOUT: 10000 // 10 seconds timeout
+        };
+        
+        // ==============================================
+        // END OF CONFIGURATION SECTION
+        // ==============================================
+        
+        // DOM Elements
+        const brandLogo = document.getElementById('brandLogo');
+        const loadingLogo = document.getElementById('loadingLogo');
+        const loginForm = document.getElementById('loginForm');
+        const loginButton = document.getElementById('loginButton');
+        const buttonText = document.getElementById('buttonText');
+        const buttonSpinner = document.getElementById('buttonSpinner');
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const emailInput = document.getElementById('email');
+        const body = document.body;
+        const scrollContainer = document.querySelector('.scroll-container');
+        const currentYear = document.getElementById('currentYear');
+        
+        // State variables
+        let isWhiteBackground = false;
+        let backgroundTransitionInterval;
+        let loginAttempts = 0;
+        const MAX_LOGIN_ATTEMPTS = 5;
+        
+        // Token storage function
+        const storeAuthToken = (token) => {
+            localStorage.setItem('adminToken', token);
+            localStorage.setItem('tokenTimestamp', Date.now());
+        };
+        
+        // Token retrieval function
+        const getAuthToken = () => {
+            return localStorage.getItem('adminToken');
+        };
+        
+        // Token validation function (optional)
+        const isTokenValid = () => {
+            const token = getAuthToken();
+            const timestamp = localStorage.getItem('tokenTimestamp');
+            if (!token || !timestamp) return false;
+            
+            // Check if token is older than 24 hours
+            const hoursSinceLogin = (Date.now() - parseInt(timestamp)) / (1000 * 60 * 60);
+            return hoursSinceLogin < 24;
+        };
+        
+        // Initialize the page
+        function init() {
+            // Set current year in footer
+            currentYear.textContent = new Date().getFullYear();
+            
+            // Check if user is already logged in
+            if (isTokenValid()) {
+                // If valid token exists, redirect to dashboard
+                window.location.href = 'dashboard.html';
+                return;
+            }
+            
+            // Set initial logos
+            updateLogos();
+            
+            // Start background transition
+            startBackgroundTransition();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Auto-focus email field for better UX
+            setTimeout(() => {
+                emailInput.focus();
+                // Scroll to top on mobile when input is focused
+                if (window.innerWidth <= 768) {
+                    scrollContainer.scrollTop = 0;
+                }
+            }, 500);
+            
+            // Adjust scroll container height on mobile
+            adjustScrollContainer();
+            
+            // Listen for resize events
+            window.addEventListener('resize', adjustScrollContainer);
+            window.addEventListener('orientationchange', adjustScrollContainer);
+        }
+        
+        // Adjust scroll container for mobile
+        function adjustScrollContainer() {
+            if (window.innerWidth <= 768) {
+                // On mobile, ensure container is scrollable
+                scrollContainer.style.height = '100vh';
+                scrollContainer.style.alignItems = 'flex-start';
+            } else {
+                // On desktop, center the content
+                scrollContainer.style.alignItems = 'center';
+            }
+        }
+        
+        // Update logos based on current background
+        function updateLogos() {
+            if (isWhiteBackground) {
+                // On white background, use black logo
+                brandLogo.src = BLACK_LOGO_URL;
+            } else {
+                // On black background, use white logo
+                brandLogo.src = WHITE_LOGO_URL;
+            }
+            
+            // Loading overlay uses white logo inside circle
+            loadingLogo.src = WHITE_LOGO_URL;
+            
+            // Set alt text for accessibility
+            brandLogo.alt = "Fashion Factor Logo";
+            loadingLogo.alt = "Fashion Factor Logo";
+        }
+        
+        // Start the black/white background transition
+        function startBackgroundTransition() {
+            // Initial state: black background
+            body.classList.remove('white-bg');
+            isWhiteBackground = false;
+            updateLogos();
+            
+            // Switch background every 10 seconds
+            backgroundTransitionInterval = setInterval(() => {
+                isWhiteBackground = !isWhiteBackground;
+                
+                if (isWhiteBackground) {
+                    body.classList.add('white-bg');
+                } else {
+                    body.classList.remove('white-bg');
+                }
+                
+                updateLogos();
+            }, 10000);
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Toggle password visibility
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? 
+                    '<i class="far fa-eye"></i>' : 
+                    '<i class="far fa-eye-slash"></i>';
+            });
+            
+            // Form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleLogin();
+            });
+            
+            // Enter key support in password field
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+            
+            // Clear error messages when user starts typing
+            emailInput.addEventListener('input', () => {
+                if (errorMessage.classList.contains('active')) {
+                    errorMessage.classList.remove('active');
+                }
+            });
+            
+            passwordInput.addEventListener('input', () => {
+                if (errorMessage.classList.contains('active')) {
+                    errorMessage.classList.remove('active');
+                }
+            });
+            
+            // Prevent form zoom on iOS
+            emailInput.addEventListener('focus', function() {
+                if (window.innerWidth <= 768) {
+                    setTimeout(() => {
+                        scrollContainer.scrollTop = 0;
+                    }, 100);
+                }
+            });
+            
+            passwordInput.addEventListener('focus', function() {
+                if (window.innerWidth <= 768) {
+                    setTimeout(() => {
+                        const inputRect = this.getBoundingClientRect();
+                        const scrollTop = scrollContainer.scrollTop;
+                        const inputTop = inputRect.top + scrollTop;
+                        
+                        // Scroll to make input visible with some padding
+                        scrollContainer.scrollTop = inputTop - 100;
+                    }, 100);
+                }
+            });
+        }
+        
+        // Handle login process
+        async function handleLogin() {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            // Basic validation
+            if (!email || !password) {
+                showError('Please enter both email and password');
+                return;
+            }
+            
+            // Email format validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+            
+            // Password length validation
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters long');
+                return;
+            }
+            
+            // Check login attempts
+            if (loginAttempts >= MAX_LOGIN_ATTEMPTS) {
+                showError('Too many login attempts. Please try again later.');
+                return;
+            }
+            
+            // Show loading state on button
+            buttonText.style.display = 'none';
+            buttonSpinner.style.display = 'block';
+            loginButton.disabled = true;
+            
+            // Stop background transition during login
+            clearInterval(backgroundTransitionInterval);
+            
+            try {
+                // Make API call to your localhost:5000
+                const response = await makeApiRequest(email, password);
+                
+                if (response && response.token) {
+                    // Successful login - store token
+                    storeAuthToken(response.token);
+                    
+                    // Store admin info if available
+                    if (response.admin) {
+                        localStorage.setItem('adminInfo', JSON.stringify(response.admin));
+                    }
+                    
+                    // Reset login attempts on success
+                    loginAttempts = 0;
+                    
+                    // Show loading overlay
+                    showLoadingOverlay();
+                    
+                    // After circle animation completes, show success message
+                    setTimeout(() => {
+                        showSuccessMessage();
+                        
+                        // Redirect to dashboard after success message
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 2500);
+                    }, 2200);
+                } else {
+                    // Login failed - increment attempts
+                    loginAttempts++;
+                    
+                    // Show appropriate error message
+                    const errorMsg = response?.message || 'Invalid email or password';
+                    showError(errorMsg);
+                    
+                    // Clear password field for security
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                    
+                    resetLoginButton();
+                    
+                    // Restart background transition only if not exceeded max attempts
+                    if (loginAttempts < MAX_LOGIN_ATTEMPTS) {
+                        startBackgroundTransition();
+                    }
+                }
+            } catch (error) {
+                // API error
+                console.error('Login error:', error);
+                
+                // Increment attempts on network error
+                loginAttempts++;
+                
+                // Show appropriate error message
+                let errorMsg = 'Unable to connect to server. Please try again.';
+                if (error.message && error.message.includes('fetch')) {
+                    errorMsg = 'Cannot connect to server. Please check if the API is running on localhost:5000.';
+                }
+                
+                showError(errorMsg);
+                resetLoginButton();
+                
+                // Restart background transition only if not exceeded max attempts
+                if (loginAttempts < MAX_LOGIN_ATTEMPTS) {
+                    startBackgroundTransition();
+                }
+            }
+        }
+        
+        // Make API request to your login endpoint
+        async function makeApiRequest(email, password) {
+            const apiUrl = `${API_CONFIG.BASE_URL}${API_CONFIG.LOGIN_ENDPOINT}`;
+            
+            // Create abort controller for timeout
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    }),
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                
+                // Handle non-JSON responses
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    throw new Error('Server returned non-JSON response');
+                }
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    // Handle specific error codes from your API
+                    if (response.status === 400) {
+                        return {
+                            success: false,
+                            message: data.message || 'Invalid email or password'
+                        };
+                    }
+                    
+                    if (response.status === 500) {
+                        return {
+                            success: false,
+                            message: data.error || 'Server error. Please try again later.'
+                        };
+                    }
+                    
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                return data;
+            } catch (error) {
+                clearTimeout(timeoutId);
+                
+                if (error.name === 'AbortError') {
+                    throw new Error('Request timeout. Please check your connection and try again.');
+                }
+                
+                if (error.name === 'TypeError' && error.message === 'Failed to fetch') {
+                    throw new Error('Cannot connect to server. Make sure your API is running on localhost:5000.');
+                }
+                
+                throw error;
+            }
+        }
+        
+        // Show loading overlay with animation
+        function showLoadingOverlay() {
+            loadingOverlay.classList.add('active');
+        }
+        
+        // Show success message
+        function showSuccessMessage() {
+            successMessage.classList.add('active');
+            
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('active');
+            }, 3000);
+        }
+        
+        // Show error message
+        function showError(message) {
+            errorText.textContent = message;
+            
+            // Show remaining attempts if applicable
+            if (loginAttempts > 0 && loginAttempts < MAX_LOGIN_ATTEMPTS) {
+                errorText.textContent += ` (Attempt ${loginAttempts}/${MAX_LOGIN_ATTEMPTS})`;
+            } else if (loginAttempts >= MAX_LOGIN_ATTEMPTS) {
+                errorText.textContent = 'Too many failed attempts. Please wait before trying again.';
+            }
+            
+            errorMessage.classList.add('active');
+            
+            // Hide error message after 5 seconds
+            setTimeout(() => {
+                errorMessage.classList.remove('active');
+            }, 5000);
+        }
+        
+        // Reset login button to initial state
+        function resetLoginButton() {
+            buttonText.style.display = 'block';
+            buttonSpinner.style.display = 'none';
+            loginButton.disabled = false;
+        }
+        
+        // Handle logo loading errors
+        function handleLogoError(imgElement, fallbackType) {
+            console.warn(`Failed to load ${fallbackType} logo, using fallback`);
+            
+            // Create a simple text-based fallback logo
+            const canvas = document.createElement('canvas');
+            canvas.width = 200;
+            canvas.height = 80;
+            const ctx = canvas.getContext('2d');
+            
+            if (fallbackType === 'black') {
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, 200, 80);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 20px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('FASHION FACTOR', 100, 40);
+            } else {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 200, 80);
+                ctx.fillStyle = '#000000';
+                ctx.font = 'bold 20px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('FASHION FACTOR', 100, 40);
+            }
+            
+            imgElement.src = canvas.toDataURL();
+        }
+        
+        // Set up logo error handling
+        brandLogo.onerror = () => handleLogoError(brandLogo, isWhiteBackground ? 'black' : 'white');
+        loadingLogo.onerror = () => handleLogoError(loadingLogo, 'white');
+        
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

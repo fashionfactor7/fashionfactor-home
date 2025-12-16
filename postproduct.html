@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management | Fashion Factor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #333333;
+            --success-green: #4CAF50;
+            --error-red: #f44336;
+            --warning-orange: #ff9800;
+            --info-blue: #2196F3;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-dark: 0 8px 24px rgba(0,0,0,0.15);
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: var(--light-gray);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* ===== MOBILE NAVBAR ===== */
+        .mobile-navbar {
+            display: none;
+            background: var(--primary-black);
+            color: var(--primary-white);
+            padding: 15px 20px;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+        
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .mobile-nav-brand img {
+            height: 35px;
+            width: auto;
+        }
+        
+        .hamburger-menu {
+            background: none;
+            border: none;
+            color: var(--primary-white);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background: var(--primary-black);
+            color: var(--primary-white);
+            z-index: 1100;
+            transition: left var(--transition-normal);
+            overflow-y: auto;
+            padding-top: 70px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        }
+        
+        .mobile-sidebar.active {
+            left: 0;
+        }
+        
+        .mobile-sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1099;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .mobile-sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .mobile-user-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--dark-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .mobile-user-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .mobile-user-info p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .mobile-sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+        
+        .mobile-sidebar-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+            border-left: 3px solid transparent;
+        }
+        
+        .mobile-sidebar-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--primary-white);
+        }
+        
+        .mobile-sidebar-item i {
+            width: 24px;
+            font-size: 18px;
+        }
+        
+        .mobile-sidebar-item span {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        /* ===== DESKTOP NAVBAR ===== */
+        .desktop-navbar {
+            background: var(--primary-black);
+            color: var(--primary-white);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .nav-brand {
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--dark-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .action-button {
+            background: var(--dark-gray);
+            color: var(--primary-white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .action-button:hover {
+            background: #444;
+        }
+        
+        .action-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--primary-white);
+            border-radius: 8px;
+            box-shadow: var(--shadow-dark);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all var(--transition-fast);
+            z-index: 100;
+            overflow: hidden;
+        }
+        
+        .action-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(5px);
+        }
+        
+        .dropdown-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            color: var(--dark-gray);
+            text-decoration: none;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--light-gray);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: var(--medium-gray);
+            margin: 5px 0;
+        }
+        
+        /* ===== MAIN LAYOUT ===== */
+        .main-container {
+            display: flex;
+            flex: 1;
+            min-height: calc(100vh - 70px);
+        }
+        
+        /* ===== DESKTOP SIDEBAR ===== */
+        .desktop-sidebar {
+            width: 250px;
+            background: var(--primary-white);
+            border-right: 1px solid var(--medium-gray);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.05);
+        }
+        
+        .desktop-sidebar-header {
+            padding: 0 25px 25px;
+            border-bottom: 1px solid var(--medium-gray);
+            margin-bottom: 20px;
+        }
+        
+        .desktop-sidebar-header h2 {
+            font-size: 20px;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+        
+        .desktop-sidebar-menu {
+            list-style: none;
+            flex: 1;
+        }
+        
+        .desktop-sidebar-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--dark-gray);
+            text-decoration: none;
+            margin: 5px 0;
+            border-left: 3px solid transparent;
+        }
+        
+        .desktop-sidebar-item:hover {
+            background: var(--light-gray);
+            border-left-color: var(--dark-gray);
+            padding-left: 30px;
+        }
+        
+        .desktop-sidebar-item.active {
+            background: var(--light-gray);
+            border-left-color: var(--primary-black);
+            font-weight: 500;
+        }
+        
+        .desktop-sidebar-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+        
+        .desktop-sidebar-item span {
+            font-size: 15px;
+        }
+        
+        .desktop-sidebar-footer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--medium-gray);
+            margin-top: auto;
+        }
+        
+        /* ===== CONTENT AREA ===== */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-width: calc(100% - 250px);
+        }
+        
+        .dashboard-header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 32px;
+            color: var(--dark-gray);
+        }
+        
+        .dashboard-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        /* ===== CREATE PRODUCT FORM ===== */
+        .create-product-form {
+            background: var(--primary-white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 40px;
+        }
+        
+        .form-section-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--dark-gray);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--medium-gray);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-gray);
+            font-size: 14px;
+        }
+        
+        .form-group label .required {
+            color: var(--error-red);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color var(--transition-fast);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-black);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* ===== FILE UPLOAD ===== */
+        .file-upload-area {
+            border: 2px dashed var(--medium-gray);
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            margin-bottom: 20px;
+        }
+        
+        .file-upload-area:hover {
+            border-color: var(--primary-black);
+            background: rgba(0,0,0,0.02);
+        }
+        
+        .file-upload-area.dragover {
+            border-color: var(--success-green);
+            background: rgba(76, 175, 80, 0.05);
+        }
+        
+        .file-upload-icon {
+            font-size: 48px;
+            color: var(--medium-gray);
+            margin-bottom: 15px;
+        }
+        
+        .file-upload-text h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+        
+        .file-upload-text p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .file-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .file-preview {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .file-preview img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .remove-file {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        /* ===== PRODUCT GRID ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background: var(--primary-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .product-image-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        
+        .product-card:hover .product-main-image {
+            transform: scale(1.05);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-black);
+            color: var(--primary-white);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .product-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+        
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+        }
+        
+        .edit-btn {
+            background: var(--info-blue);
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background: #1976D2;
+        }
+        
+        .delete-btn {
+            background: var(--error-red);
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background: #D32F2F;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-black);
+            white-space: nowrap;
+        }
+        
+        .product-category {
+            display: inline-block;
+            background: var(--light-gray);
+            color: #666;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .product-stock {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .stock-in {
+            color: var(--success-green);
+            font-weight: 500;
+        }
+        
+        .stock-out {
+            color: var(--error-red);
+            font-weight: 500;
+        }
+        
+        .product-images-count {
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary-black);
+            color: var(--primary-white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--dark-gray);
+        }
+        
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--medium-gray);
+        }
+        
+        .btn-success {
+            background: var(--success-green);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #388E3C;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        /* ===== MODALS ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--primary-white);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-dark);
+            transform: translateY(-20px);
+            transition: transform var(--transition-normal);
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 22px;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color var(--transition-fast);
+        }
+        
+        .close-modal:hover {
+            color: var(--dark-gray);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        /* ===== LOADING STATES ===== */
+        .loading-spinner {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-circle {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+        
+        /* ===== NOTIFICATIONS ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-white);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform var(--transition-normal);
+            max-width: 350px;
+        }
+        
+        .notification.active {
+            transform: translateX(0);
+        }
+        
+        .notification-success {
+            border-left: 4px solid var(--success-green);
+        }
+        
+        .notification-error {
+            border-left: 4px solid var(--error-red);
+        }
+        
+        .notification-icon {
+            font-size: 20px;
+        }
+        
+        .notification-success .notification-icon {
+            color: var(--success-green);
+        }
+        
+        .notification-error .notification-icon {
+            color: var(--error-red);
+        }
+        
+        .notification-text {
+            font-size: 14px;
+            color: var(--dark-gray);
+        }
+        
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--primary-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .empty-state-icon {
+            font-size: 64px;
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 24px;
+            color: var(--dark-gray);
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .desktop-navbar {
+                display: none;
+            }
+            
+            .mobile-navbar {
+                display: block;
+            }
+            
+            .desktop-sidebar {
+                display: none;
+            }
+            
+            .content-area {
+                max-width: 100%;
+                padding: 20px;
+            }
+            
+            .dashboard-header h1 {
+                font-size: 28px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .create-product-form {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                max-width: 100%;
+                border-radius: 12px;
+            }
+            
+            .modal-header {
+                padding: 20px;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-footer {
+                padding: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mobile-navbar {
+                padding: 12px 15px;
+            }
+            
+            .mobile-sidebar {
+                width: 100%;
+                left: -100%;
+            }
+            
+            .content-area {
+                padding: 15px;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .dashboard-header h1 {
+                font-size: 24px;
+            }
+            
+            .notification {
+                left: 15px;
+                right: 15px;
+                max-width: none;
+            }
+            
+            .product-card {
+                margin-bottom: 20px;
+            }
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mt-30 {
+            margin-top: 30px;
+        }
+        
+        /* ===== SCROLLBAR STYLING ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--medium-gray);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Navigation -->
+    <nav class="mobile-navbar">
+        <div class="mobile-nav-header">
+            <div class="mobile-nav-brand">
+                <img src="https://res.cloudinary.com/dxbfeespb/image/upload/v1765125485/IMG_0635-removebg-preview_eungpb.png" alt="Fashion Factor Logo">
+                <span>Products</span>
+            </div>
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay"></div>
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="mobile-sidebar-header">
+            <div class="mobile-user-avatar" id="mobileUserInitials">A</div>
+            <div class="mobile-user-info">
+                <h3 id="mobileAdminName">Admin User</h3>
+                <p>Administrator</p>
+            </div>
+        </div>
+        
+        <ul class="mobile-sidebar-menu">
+            <li class="mobile-sidebar-item" data-section="dashboard" onclick="window.location.href='dashboard.html'">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="analytics" onclick="window.location.href='analytics.html'">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </li>
+            <li class="mobile-sidebar-item active" data-section="post-product" onclick="window.location.href='postproduct.html'">
+                <i class="fas fa-plus-circle"></i>
+                <span>Post Product</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="broadcast" onclick="window.location.href='broadcast.html'">
+                <i class="fas fa-bullhorn"></i>
+                <span>Broadcast</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="subscribers" onclick="window.location.href='subscribers.html'">
+                <i class="fas fa-users"></i>
+                <span>Subscribers</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="orders" onclick="window.location.href='orders.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Orders</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="invoice" onclick="window.location.href='invoice.html'">
+                <i class="fas fa-file-invoice"></i>
+                <span>Invoice</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="schedule" onclick="window.location.href='schedule.html'">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule Post</span>
+            </li>
+            <li class="mobile-sidebar-item" data-section="chat" onclick="window.location.href='chat.html'">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </li>
+            <li class="mobile-sidebar-item" id="mobileCreateAdmin" onclick="window.location.href='dashboard.html'">
+                <i class="fas fa-user-plus"></i>
+                <span>Create Admin</span>
+            </li>
+            <li class="mobile-sidebar-item" id="mobileLogoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <nav class="desktop-navbar">
+        <div class="nav-brand">
+            <img src="https://res.cloudinary.com/dxbfeespb/image/upload/v1765125301/ChatGPT_Image_Dec_7_2025_05_27_38_PM_v2zepz.png" alt="Fashion Factor Logo">
+            <span>Product Management</span>
+        </div>
+        <div class="nav-user">
+            <button class="action-button" id="actionButton">
+                <i class="fas fa-plus"></i>
+                <span>Quick Actions</span>
+            </button>
+            <div class="action-dropdown" id="actionDropdown">
+                <a href="postproduct.html" class="dropdown-item">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add New Product</span>
+                </a>
+                <a href="dashboard.html" class="dropdown-item">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Create Admin</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="broadcast.html" class="dropdown-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Broadcast Message</span>
+                </a>
+                <a href="schedule.html" class="dropdown-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Schedule Post</span>
+                </a>
+            </div>
+            <div class="user-avatar" id="userInitials">A</div>
+        </div>
+    </nav>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Desktop Sidebar -->
+        <aside class="desktop-sidebar">
+            <div class="desktop-sidebar-header">
+                <h2>Navigation</h2>
+            </div>
+            <ul class="desktop-sidebar-menu">
+                <li class="desktop-sidebar-item" data-section="dashboard" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="analytics" onclick="window.location.href='analytics.html'">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </li>
+                <li class="desktop-sidebar-item active" data-section="post-product">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Post Product</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="broadcast" onclick="window.location.href='broadcast.html'">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Broadcast</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="subscribers" onclick="window.location.href='subscribers.html'">
+                    <i class="fas fa-users"></i>
+                    <span>Subscribers</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="orders" onclick="window.location.href='orders.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="invoice" onclick="window.location.href='invoice.html'">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Invoice</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="schedule" onclick="window.location.href='schedule.html'">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Schedule Post</span>
+                </li>
+                <li class="desktop-sidebar-item" data-section="chat" onclick="window.location.href='chat.html'">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat</span>
+                </li>
+            </ul>
+            <div class="desktop-sidebar-footer">
+                <button class="btn btn-secondary" id="desktopLogoutBtn" style="width: 100%;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Content Area -->
+        <main class="content-area">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Product Management</h1>
+                    <p>Create, edit, and manage your products</p>
+                </div>
+                <button class="btn btn-primary" id="showCreateForm">
+                    <i class="fas fa-plus"></i> Add New Product
+                </button>
+            </div>
+            
+            <!-- Create Product Form -->
+            <section class="create-product-form" id="createProductForm">
+                <h2 class="form-section-title">Add New Product</h2>
+                
+                <form id="productForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name <span class="required">*</span></label>
+                            <input type="text" id="productName" class="form-control" placeholder="Enter product name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productPrice">Price (₦) <span class="required">*</span></label>
+                            <input type="number" id="productPrice" class="form-control" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productStock">Stock Quantity <span class="required">*</span></label>
+                            <input type="number" id="productStock" class="form-control" placeholder="Enter stock quantity" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productCategory">Category <span class="required">*</span></label>
+                            <select id="productCategory" class="form-control" required>
+                                <option value="">Select category</option>
+                                <!-- Categories will be loaded dynamically -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Description <span class="required">*</span></label>
+                        <textarea id="productDescription" class="form-control" placeholder="Enter product description..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Product Images <span class="required">*</span></label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="file-upload-text">
+                                <h3>Drag & Drop Images Here</h3>
+                                <p>or click to browse</p>
+                                <p class="text-muted">Upload up to 10 images (JPEG, PNG, JPG, GIF)</p>
+                            </div>
+                            <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                        </div>
+                        
+                        <div class="file-preview-container" id="filePreviewContainer">
+                            <!-- File previews will be added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="featuredProduct">
+                            <span>Mark as featured product</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelProduct">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitProduct">
+                            <span id="submitButtonText">Create Product</span>
+                            <span id="submitButtonSpinner" class="hidden">
+                                <i class="fas fa-spinner loading-spinner"></i> Creating...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <!-- Products Grid -->
+            <section class="products-section">
+                <h2 class="form-section-title">All Products</h2>
+                
+                <div id="productsContainer">
+                    <!-- Products will be loaded here -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-state-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h3>No Products Yet</h3>
+                        <p>Start by adding your first product using the form above.</p>
+                        <button class="btn btn-primary" id="addFirstProduct">
+                            <i class="fas fa-plus"></i> Add First Product
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Edit Product Modal -->
+    <div class="modal-overlay" id="editProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Product</h2>
+                <button class="close-modal" id="closeEditModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editProductForm">
+                    <input type="hidden" id="editProductId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProductName">Product Name <span class="required">*</span></label>
+                            <input type="text" id="editProductName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editProductPrice">Price (₦) <span class="required">*</span></label>
+                            <input type="number" id="editProductPrice" class="form-control" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProductStock">Stock Quantity <span class="required">*</span></label>
+                            <input type="number" id="editProductStock" class="form-control" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editProductCategory">Category <span class="required">*</span></label>
+                            <select id="editProductCategory" class="form-control" required>
+                                <!-- Categories will be loaded dynamically -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editProductDescription">Description <span class="required">*</span></label>
+                        <textarea id="editProductDescription" class="form-control" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="editFeaturedProduct">
+                            <span>Mark as featured product</span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                <button type="submit" form="editProductForm" class="btn btn-primary" id="updateProduct">
+                    <span id="updateButtonText">Update Product</span>
+                    <span id="updateButtonSpinner" class="hidden">
+                        <i class="fas fa-spinner loading-spinner"></i> Updating...
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Delete Product</h2>
+                <button class="close-modal" id="closeDeleteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <div class="mb-20">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 64px; color: var(--warning-orange);"></i>
+                    </div>
+                    <h3 class="mb-20">Are you sure?</h3>
+                    <p class="mb-30">This will permanently delete the product and all its images. This action cannot be undone.</p>
+                    <input type="hidden" id="deleteProductId">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                <button type="button" class="btn btn-error" id="confirmDelete">
+                    <span id="deleteButtonText">Delete Product</span>
+                    <span id="deleteButtonSpinner" class="hidden">
+                        <i class="fas fa-spinner loading-spinner"></i> Deleting...
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-circle"></div>
+    </div>
+    
+    <!-- Notifications -->
+    <div class="notification" id="successNotification">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-text" id="successNotificationText">
+            Operation completed successfully!
+        </div>
+    </div>
+    
+    <div class="notification" id="errorNotification">
+        <div class="notification-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="notification-text" id="errorNotificationText">
+            An error occurred. Please try again.
+        </div>
+    </div>
+    
+    <script>
+        // ==============================================
+        // API CONFIGURATION
+        // ==============================================
+        const API_CONFIG = {
+            BASE_URL: "https://fashionfactor.onrender.com",
+            PRODUCTS_ENDPOINT: "/products",
+            CATEGORIES_ENDPOINT: "/categories",
+            TIMEOUT: 30000 // 30 seconds for file uploads
+        };
+        
+        // ==============================================
+        // DOM ELEMENTS
+        // ==============================================
+        // Mobile Elements
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const mobileSidebar = document.getElementById('mobileSidebar');
+        const mobileSidebarOverlay = document.getElementById('mobileSidebarOverlay');
+        const mobileUserInitials = document.getElementById('mobileUserInitials');
+        const mobileAdminName = document.getElementById('mobileAdminName');
+        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+        
+        // Desktop Elements
+        const actionButton = document.getElementById('actionButton');
+        const actionDropdown = document.getElementById('actionDropdown');
+        const userInitials = document.getElementById('userInitials');
+        const desktopLogoutBtn = document.getElementById('desktopLogoutBtn');
+        
+        // Form Elements
+        const createProductForm = document.getElementById('createProductForm');
+        const productForm = document.getElementById('productForm');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const filePreviewContainer = document.getElementById('filePreviewContainer');
+        const productCategory = document.getElementById('productCategory');
+        const showCreateForm = document.getElementById('showCreateForm');
+        const cancelProduct = document.getElementById('cancelProduct');
+        const submitProduct = document.getElementById('submitProduct');
+        const submitButtonText = document.getElementById('submitButtonText');
+        const submitButtonSpinner = document.getElementById('submitButtonSpinner');
+        const addFirstProduct = document.getElementById('addFirstProduct');
+        
+        // Products Container
+        const productsContainer = document.getElementById('productsContainer');
+        const emptyState = document.getElementById('emptyState');
+        
+        // Edit Modal Elements
+        const editProductModal = document.getElementById('editProductModal');
+        const closeEditModal = document.getElementById('closeEditModal');
+        const editProductForm = document.getElementById('editProductForm');
+        const editProductId = document.getElementById('editProductId');
+        const editProductName = document.getElementById('editProductName');
+        const editProductPrice = document.getElementById('editProductPrice');
+        const editProductStock = document.getElementById('editProductStock');
+        const editProductCategory = document.getElementById('editProductCategory');
+        const editProductDescription = document.getElementById('editProductDescription');
+        const editFeaturedProduct = document.getElementById('editFeaturedProduct');
+        const cancelEdit = document.getElementById('cancelEdit');
+        const updateProduct = document.getElementById('updateProduct');
+        const updateButtonText = document.getElementById('updateButtonText');
+        const updateButtonSpinner = document.getElementById('updateButtonSpinner');
+        
+        // Delete Modal Elements
+        const deleteProductModal = document.getElementById('deleteProductModal');
+        const closeDeleteModal = document.getElementById('closeDeleteModal');
+        const deleteProductId = document.getElementById('deleteProductId');
+        const cancelDelete = document.getElementById('cancelDelete');
+        const confirmDelete = document.getElementById('confirmDelete');
+        const deleteButtonText = document.getElementById('deleteButtonText');
+        const deleteButtonSpinner = document.getElementById('deleteButtonSpinner');
+        
+        // Loading & Notifications
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const successNotification = document.getElementById('successNotification');
+        const errorNotification = document.getElementById('errorNotification');
+        const successNotificationText = document.getElementById('successNotificationText');
+        const errorNotificationText = document.getElementById('errorNotificationText');
+        
+        // ==============================================
+        // STATE VARIABLES
+        // ==============================================
+        let products = [];
+        let categories = [];
+        let selectedFiles = [];
+        let isDragging = false;
+        let inactivityTimer;
+        let dropdownTimeout;
+        
+        // ==============================================
+        // INITIALIZATION
+        // ==============================================
+        function initProductPage() {
+            // Check authentication
+            if (!checkAuth()) {
+                return;
+            }
+            
+            // Load admin info
+            loadAdminInfo();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Load categories and products
+            loadCategories();
+            loadProducts();
+            
+            // Setup inactivity timer
+            setupInactivityTimer();
+        }
+        
+        // ==============================================
+        // AUTHENTICATION FUNCTIONS
+        // ==============================================
+        function checkAuth() {
+            const token = localStorage.getItem('adminToken');
+            if (!token) {
+                window.location.href = 'adminlogin.html';
+                return false;
+            }
+            
+            const timestamp = localStorage.getItem('tokenTimestamp');
+            if (timestamp) {
+                const hoursSinceLogin = (Date.now() - parseInt(timestamp)) / (1000 * 60 * 60);
+                if (hoursSinceLogin > 24) {
+                    localStorage.clear();
+                    window.location.href = 'adminlogin.html';
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        function loadAdminInfo() {
+            const adminInfo = localStorage.getItem('adminInfo');
+            if (adminInfo) {
+                try {
+                    const admin = JSON.parse(adminInfo);
+                    const name = admin.name || 'Admin';
+                    
+                    // Set user initials
+                    if (name) {
+                        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+                        const displayInitials = initials.substring(0, 2);
+                        userInitials.textContent = displayInitials;
+                        mobileUserInitials.textContent = displayInitials;
+                        mobileAdminName.textContent = name;
+                    }
+                } catch (e) {
+                    console.error('Error parsing admin info:', e);
+                }
+            }
+        }
+        
+        // ==============================================
+        // EVENT LISTENERS SETUP
+        // ==============================================
+        function setupEventListeners() {
+            // Mobile sidebar toggle
+            hamburgerMenu.addEventListener('click', toggleMobileSidebar);
+            mobileSidebarOverlay.addEventListener('click', closeMobileSidebar);
+            
+            // Desktop action dropdown
+            actionButton.addEventListener('click', toggleActionDropdown);
+            actionButton.addEventListener('mouseenter', showActionDropdown);
+            actionButton.addEventListener('mouseleave', () => {
+                dropdownTimeout = setTimeout(hideActionDropdown, 300);
+            });
+            
+            actionDropdown.addEventListener('mouseenter', () => {
+                clearTimeout(dropdownTimeout);
+            });
+            
+            actionDropdown.addEventListener('mouseleave', hideActionDropdown);
+            
+            // File upload
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop
+            fileUploadArea.addEventListener('dragover', handleDragOver);
+            fileUploadArea.addEventListener('dragleave', handleDragLeave);
+            fileUploadArea.addEventListener('drop', handleDrop);
+            
+            // Form submission
+            productForm.addEventListener('submit', handleCreateProduct);
+            editProductForm.addEventListener('submit', handleUpdateProduct);
+            
+            // Button events
+            showCreateForm.addEventListener('click', () => {
+                createProductForm.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            cancelProduct.addEventListener('click', resetForm);
+            addFirstProduct.addEventListener('click', () => {
+                createProductForm.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Modal controls
+            closeEditModal.addEventListener('click', closeEditModalFunc);
+            cancelEdit.addEventListener('click', closeEditModalFunc);
+            editProductModal.addEventListener('click', (e) => {
+                if (e.target === editProductModal) closeEditModalFunc();
+            });
+            
+            closeDeleteModal.addEventListener('click', closeDeleteModalFunc);
+            cancelDelete.addEventListener('click', closeDeleteModalFunc);
+            deleteProductModal.addEventListener('click', (e) => {
+                if (e.target === deleteProductModal) closeDeleteModalFunc();
+            });
+            
+            confirmDelete.addEventListener('click', handleDeleteProduct);
+            
+            // Logout buttons
+            desktopLogoutBtn.addEventListener('click', handleLogout);
+            mobileLogoutBtn.addEventListener('click', () => {
+                closeMobileSidebar();
+                handleLogout();
+            });
+            
+            // Escape key for modals
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (editProductModal.classList.contains('active')) {
+                        closeEditModalFunc();
+                    }
+                    if (deleteProductModal.classList.contains('active')) {
+                        closeDeleteModalFunc();
+                    }
+                    if (mobileSidebar.classList.contains('active')) {
+                        closeMobileSidebar();
+                    }
+                    hideActionDropdown();
+                }
+            });
+        }
+        
+        // ==============================================
+        // FILE UPLOAD FUNCTIONS
+        // ==============================================
+        function handleFileSelect(e) {
+            const files = Array.from(e.target.files);
+            processFiles(files);
+        }
+        
+        function handleDragOver(e) {
+            e.preventDefault();
+            fileUploadArea.classList.add('dragover');
+            isDragging = true;
+        }
+        
+        function handleDragLeave(e) {
+            e.preventDefault();
+            if (!isDragging) return;
+            fileUploadArea.classList.remove('dragover');
+        }
+        
+        function handleDrop(e) {
+            e.preventDefault();
+            isDragging = false;
+            fileUploadArea.classList.remove('dragover');
+            
+            const files = Array.from(e.dataTransfer.files);
+            processFiles(files);
+        }
+        
+        function processFiles(files) {
+            // Filter for image files only
+            const imageFiles = files.filter(file => file.type.startsWith('image/'));
+            
+            if (imageFiles.length === 0) {
+                showNotification('Please select image files only', 'error');
+                return;
+            }
+            
+            // Check total files limit (10 max)
+            if (selectedFiles.length + imageFiles.length > 10) {
+                showNotification('Maximum 10 images allowed', 'error');
+                return;
+            }
+            
+            // Add to selected files
+            selectedFiles.push(...imageFiles);
+            
+            // Update preview
+            updateFilePreviews();
+            
+            // Reset file input
+            fileInput.value = '';
+        }
+        
+        function updateFilePreviews() {
+            filePreviewContainer.innerHTML = '';
+            
+            selectedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const preview = document.createElement('div');
+                    preview.className = 'file-preview';
+                    
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview">
+                        <button type="button" class="remove-file" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    filePreviewContainer.appendChild(preview);
+                    
+                    // Add remove event listener
+                    preview.querySelector('.remove-file').addEventListener('click', () => {
+                        removeFile(index);
+                    });
+                };
+                
+                reader.readAsDataURL(file);
+            });
+            
+            // Hide empty state if we have files
+            if (selectedFiles.length > 0) {
+                filePreviewContainer.classList.remove('hidden');
+            } else {
+                filePreviewContainer.classList.add('hidden');
+            }
+        }
+        
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            updateFilePreviews();
+        }
+        
+        // ==============================================
+        // PRODUCT CRUD OPERATIONS
+        // ==============================================
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.CATEGORIES_ENDPOINT}`);
+                if (!response.ok) throw new Error('Failed to load categories');
+                
+                categories = await response.json();
+                populateCategorySelects();
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                showNotification('Failed to load categories', 'error');
+            }
+        }
+        
+        function populateCategorySelects() {
+            // Clear existing options
+            productCategory.innerHTML = '<option value="">Select category</option>';
+            editProductCategory.innerHTML = '<option value="">Select category</option>';
+            
+            // Add category options
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                
+                productCategory.appendChild(option.cloneNode(true));
+                editProductCategory.appendChild(option);
+            });
+        }
+        
+        async function loadProducts() {
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.PRODUCTS_ENDPOINT}`);
+                if (!response.ok) throw new Error('Failed to load products');
+                
+                products = await response.json();
+                renderProducts();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showNotification('Failed to load products', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        function renderProducts() {
+            if (products.length === 0) {
+                productsContainer.innerHTML = emptyState.outerHTML;
+                const newEmptyState = productsContainer.querySelector('#emptyState');
+                newEmptyState.querySelector('#addFirstProduct').addEventListener('click', () => {
+                    createProductForm.scrollIntoView({ behavior: 'smooth' });
+                });
+                return;
+            }
+            
+            productsContainer.innerHTML = '';
+            
+            const productsGrid = document.createElement('div');
+            productsGrid.className = 'products-grid';
+            
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+            
+            productsContainer.appendChild(productsGrid);
+        }
+        
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            const mainImage = product.ProductImages && product.ProductImages.length > 0 
+                ? product.ProductImages[0].url 
+                : 'https://via.placeholder.com/400x300?text=No+Image';
+            
+            const categoryName = product.Category ? product.Category.name : 'Uncategorized';
+            const stockStatus = product.stock > 0 ? 'stock-in' : 'stock-out';
+            const stockText = product.stock > 0 ? `${product.stock} in stock` : 'Out of stock';
+            
+            card.innerHTML = `
+                <div class="product-image-container">
+                    <img src="${mainImage}" alt="${product.name}" class="product-main-image">
+                    ${product.featured ? '<div class="product-badge">Featured</div>' : ''}
+                    <div class="product-actions">
+                        <button class="action-btn edit-btn" data-id="${product.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn" data-id="${product.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div class="product-header">
+                        <div>
+                            <h3 class="product-title">${product.name}</h3>
+                            <span class="product-category">${categoryName}</span>
+                        </div>
+                        <div class="product-price">₦${parseFloat(product.price).toFixed(2)}</div>
+                    </div>
+                    <p class="product-description">${product.description || 'No description'}</p>
+                    <div class="product-footer">
+                        <div class="product-stock">
+                            Stock: <span class="${stockStatus}">${stockText}</span>
+                        </div>
+                        <div class="product-images-count">
+                            <i class="fas fa-images"></i>
+                            ${product.ProductImages ? product.ProductImages.length : 0}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners to action buttons
+            card.querySelector('.edit-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openEditModal(product.id);
+            });
+            
+            card.querySelector('.delete-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openDeleteModal(product.id);
+            });
+            
+            return card;
+        }
+        
+        async function handleCreateProduct(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateProductForm()) return;
+            
+            // Validate files
+            if (selectedFiles.length === 0) {
+                showNotification('Please upload at least one image', 'error');
+                return;
+            }
+            
+            // Show loading state
+            submitButtonText.classList.add('hidden');
+            submitButtonSpinner.classList.remove('hidden');
+            submitProduct.disabled = true;
+            
+            try {
+                const formData = new FormData();
+                
+                // Add product data
+                formData.append('name', document.getElementById('productName').value);
+                formData.append('description', document.getElementById('productDescription').value);
+                formData.append('price', document.getElementById('productPrice').value);
+                formData.append('stock', document.getElementById('productStock').value);
+                formData.append('categoryId', document.getElementById('productCategory').value);
+                formData.append('featured', document.getElementById('featuredProduct').checked);
+                
+                // Add image files
+                selectedFiles.forEach((file, index) => {
+                    formData.append('images', file);
+                });
+                
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.PRODUCTS_ENDPOINT}/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to create product');
+                }
+                
+                const result = await response.json();
+                
+                showNotification('Product created successfully!', 'success');
+                resetForm();
+                loadProducts();
+                
+            } catch (error) {
+                console.error('Error creating product:', error);
+                showNotification(error.message || 'Failed to create product', 'error');
+            } finally {
+                // Reset button state
+                submitButtonText.classList.remove('hidden');
+                submitButtonSpinner.classList.add('hidden');
+                submitProduct.disabled = false;
+            }
+        }
+        
+        async function openEditModal(productId) {
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.PRODUCTS_ENDPOINT}/${productId}`);
+                if (!response.ok) throw new Error('Failed to load product');
+                
+                const product = await response.json();
+                
+                // Populate form
+                editProductId.value = product.id;
+                editProductName.value = product.name;
+                editProductPrice.value = product.price;
+                editProductStock.value = product.stock;
+                editProductDescription.value = product.description || '';
+                editFeaturedProduct.checked = product.featured || false;
+                
+                // Set category
+                if (product.categoryId) {
+                    editProductCategory.value = product.categoryId;
+                }
+                
+                // Open modal
+                editProductModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+            } catch (error) {
+                console.error('Error loading product:', error);
+                showNotification('Failed to load product', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        function closeEditModalFunc() {
+            editProductModal.classList.remove('active');
+            document.body.style.overflow = '';
+            editProductForm.reset();
+        }
+        
+        async function handleUpdateProduct(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            updateButtonText.classList.add('hidden');
+            updateButtonSpinner.classList.remove('hidden');
+            updateProduct.disabled = true;
+            
+            try {
+                const productId = editProductId.value;
+                const token = localStorage.getItem('adminToken');
+                
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.PRODUCTS_ENDPOINT}/${productId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        name: editProductName.value,
+                        description: editProductDescription.value,
+                        price: parseFloat(editProductPrice.value),
+                        stock: parseInt(editProductStock.value),
+                        categoryId: editProductCategory.value,
+                        featured: editFeaturedProduct.checked
+                    })
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to update product');
+                }
+                
+                showNotification('Product updated successfully!', 'success');
+                closeEditModalFunc();
+                loadProducts();
+                
+            } catch (error) {
+                console.error('Error updating product:', error);
+                showNotification(error.message || 'Failed to update product', 'error');
+            } finally {
+                // Reset button state
+                updateButtonText.classList.remove('hidden');
+                updateButtonSpinner.classList.add('hidden');
+                updateProduct.disabled = false;
+            }
+        }
+        
+        function openDeleteModal(productId) {
+            deleteProductId.value = productId;
+            deleteProductModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeDeleteModalFunc() {
+            deleteProductModal.classList.remove('active');
+            document.body.style.overflow = '';
+            deleteProductId.value = '';
+        }
+        
+        async function handleDeleteProduct() {
+            // Show loading state
+            deleteButtonText.classList.add('hidden');
+            deleteButtonSpinner.classList.remove('hidden');
+            confirmDelete.disabled = true;
+            
+            try {
+                const productId = deleteProductId.value;
+                const token = localStorage.getItem('adminToken');
+                
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.PRODUCTS_ENDPOINT}/${productId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to delete product');
+                }
+                
+                showNotification('Product deleted successfully!', 'success');
+                closeDeleteModalFunc();
+                loadProducts();
+                
+            } catch (error) {
+                console.error('Error deleting product:', error);
+                showNotification(error.message || 'Failed to delete product', 'error');
+            } finally {
+                // Reset button state
+                deleteButtonText.classList.remove('hidden');
+                deleteButtonSpinner.classList.add('hidden');
+                confirmDelete.disabled = false;
+            }
+        }
+        
+        // ==============================================
+        // FORM VALIDATION
+        // ==============================================
+        function validateProductForm() {
+            const name = document.getElementById('productName').value.trim();
+            const price = document.getElementById('productPrice').value;
+            const stock = document.getElementById('productStock').value;
+            const category = document.getElementById('productCategory').value;
+            const description = document.getElementById('productDescription').value.trim();
+            
+            if (!name) {
+                showNotification('Product name is required', 'error');
+                return false;
+            }
+            
+            if (!price || parseFloat(price) <= 0) {
+                showNotification('Valid price is required', 'error');
+                return false;
+            }
+            
+            if (!stock || parseInt(stock) < 0) {
+                showNotification('Valid stock quantity is required', 'error');
+                return false;
+            }
+            
+            if (!category) {
+                showNotification('Category is required', 'error');
+                return false;
+            }
+            
+            if (!description) {
+                showNotification('Description is required', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        function resetForm() {
+            productForm.reset();
+            selectedFiles = [];
+            updateFilePreviews();
+        }
+        
+        // ==============================================
+        // MOBILE SIDEBAR FUNCTIONS
+        // ==============================================
+        function toggleMobileSidebar() {
+            mobileSidebar.classList.toggle('active');
+            mobileSidebarOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileSidebar.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        function closeMobileSidebar() {
+            mobileSidebar.classList.remove('active');
+            mobileSidebarOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // ==============================================
+        // DESKTOP DROPDOWN FUNCTIONS
+        // ==============================================
+        function toggleActionDropdown() {
+            actionDropdown.classList.toggle('active');
+        }
+        
+        function showActionDropdown() {
+            clearTimeout(dropdownTimeout);
+            actionDropdown.classList.add('active');
+        }
+        
+        function hideActionDropdown() {
+            actionDropdown.classList.remove('active');
+        }
+        
+        // ==============================================
+        // NOTIFICATION FUNCTIONS
+        // ==============================================
+        function showNotification(message, type = 'success') {
+            const notification = type === 'success' ? successNotification : errorNotification;
+            const textElement = type === 'success' ? successNotificationText : errorNotificationText;
+            
+            textElement.textContent = message;
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 5000);
+        }
+        
+        function showLoading(show) {
+            if (show) {
+                loadingOverlay.classList.add('active');
+            } else {
+                loadingOverlay.classList.remove('active');
+            }
+        }
+        
+        // ==============================================
+        // LOGOUT FUNCTION
+        // ==============================================
+        function handleLogout() {
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('tokenTimestamp');
+            localStorage.removeItem('adminInfo');
+            
+            window.location.href = 'adminlogin.html';
+        }
+        
+        // ==============================================
+        // INACTIVITY TIMER
+        // ==============================================
+        function setupInactivityTimer() {
+            resetInactivityTimer();
+            
+            ['click', 'mousemove', 'keypress', 'scroll', 'touchstart'].forEach(event => {
+                document.addEventListener(event, resetInactivityTimer);
+            });
+        }
+        
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                showNotification('Session inactive for 30 minutes. Logging out...', 'error');
+                setTimeout(handleLogout, 2000);
+            }, 30 * 60 * 1000); // 30 minutes
+        }
+        
+        // ==============================================
+        // UTILITY FUNCTIONS
+        // ==============================================
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // ==============================================
+        // INITIALIZE
+        // ==============================================
+        document.addEventListener('DOMContentLoaded', initProductPage);
+    </script>
+</body>
+</html>

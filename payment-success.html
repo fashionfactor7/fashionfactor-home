@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful | Fashion Factor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .success-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .success-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+        }
+        
+        .success-message {
+            margin: 30px 0;
+        }
+        
+        h1 {
+            color: #2d3436;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        p {
+            color: #636e72;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .fashion-factor {
+            color: #e84393;
+            font-weight: 600;
+        }
+        
+        .animation-container {
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .continue-btn {
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
+            background: linear-gradient(90deg, #5b4fdb, #9188fd);
+        }
+        
+        .continue-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .continue-btn i {
+            font-size: 1.2rem;
+        }
+        
+        .redirect-notice {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #b2bec3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .redirect-notice i {
+            font-size: 1rem;
+        }
+        
+        #countdown {
+            font-weight: 700;
+            color: #6c5ce7;
+        }
+        
+        @media (max-width: 600px) {
+            .success-container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .continue-btn {
+                padding: 14px 30px;
+                width: 100%;
+            }
+        }
+        
+        /* Animation for the text */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="success-container">
+        <!-- Lottie Animation Canvas -->
+        <div class="animation-container">
+            <canvas id="dotlottie-canvas" style="width: 280px; height: 280px;"></canvas>
+        </div>
+        
+        <!-- Success Message -->
+        <div class="success-message">
+            <h1 class="fade-in">Payment Successful!</h1>
+            <p class="fade-in delay-1">
+                Thank you for shopping at <span class="fashion-factor">Fashion Factor</span>. 
+                Your order has been confirmed and is being processed.
+            </p>
+            <p class="fade-in delay-2">
+                You'll receive an email confirmation shortly with your order details.
+            </p>
+        </div>
+        
+        <!-- Continue Shopping Button -->
+        <button class="continue-btn fade-in delay-2" id="continueShopping">
+            <i class="fas fa-shopping-bag"></i>
+            Continue Shopping
+        </button>
+        
+        <!-- Redirect Notice -->
+        <div class="redirect-notice fade-in delay-2">
+            <i class="fas fa-clock"></i>
+            <span>Redirecting to homepage in <span id="countdown">10</span> seconds...</span>
+        </div>
+    </div>
+
+    <!-- Import and initialize Lottie animation using CDN -->
+    <script type="module">
+        // Import the DotLottie player from CDN
+        import { DotLottie } from "https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web/+esm";
+        
+        // Initialize the Lottie animation with your asset link
+        new DotLottie({
+            autoplay: true,
+            loop: true,
+            canvas: document.getElementById('dotlottie-canvas'),
+            src: 'https://lottie.host/c501a4fc-30f8-4811-a7e5-885772a50b7f/feeG9Z5gwn.lottie'
+        });
+        
+        // Set up countdown and redirect functionality
+        let countdown = 10;
+        const countdownElement = document.getElementById('countdown');
+        const countdownInterval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                redirectToHomepage();
+            }
+        }, 1000);
+        
+        // Function to redirect to index.html
+        function redirectToHomepage() {
+            window.location.href = 'index.html';
+        }
+        
+        // Add click event to the continue shopping button
+        document.getElementById('continueShopping').addEventListener('click', redirectToHomepage);
+        
+        // Optional: Add a fallback in case the Lottie animation fails to load
+        setTimeout(() => {
+            const canvas = document.getElementById('dotlottie-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Check if canvas is still empty (animation might have failed to load)
+            const imageData = ctx.getImageData(0, 0, 1, 1).data;
+            if (imageData[3] === 0) {
+                console.log('Lottie animation may have failed to load. Using fallback...');
+                // You could add a fallback animation or message here
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
