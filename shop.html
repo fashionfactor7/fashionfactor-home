@@ -45,6 +45,52 @@
             flex-direction: column;
         }
         
+        /* ===== BROADCAST BAR ===== */
+        .broadcast-bar {
+            background: var(--accent-color);
+            color: var(--primary-white);
+            padding: 10px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1001;
+            display: none;
+        }
+        
+        .broadcast-bar.active {
+            display: block;
+        }
+        
+        .broadcast-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        
+        .broadcast-icon {
+            animation: pulse 1.5s infinite;
+        }
+        
+        .close-broadcast {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-white);
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+        
         /* ===== MOBILE NAVBAR ===== */
         .mobile-navbar {
             display: none;
@@ -90,6 +136,31 @@
             font-size: 24px;
             cursor: pointer;
             padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-cart-icon {
+            position: relative;
+            margin-left: auto;
+            margin-right: 20px;
+            color: var(--primary-white);
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        .mobile-cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-color);
+            color: var(--primary-white);
+            font-size: 12px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -580,6 +651,18 @@
             line-height: 1.4;
         }
         
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            height: 42px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
         .product-price {
             font-size: 24px;
             font-weight: 700;
@@ -691,7 +774,7 @@
             flex: 1;
             overflow-y: auto;
             padding: 20px;
-            max-height: calc(100vh - 200px);
+            max-height: calc(100vh - 250px);
         }
         
         .cart-item {
@@ -805,6 +888,11 @@
             font-size: 60px;
             margin-bottom: 20px;
             color: var(--medium-gray);
+        }
+        
+        .continue-shopping {
+            margin-top: 20px;
+            text-align: center;
         }
         
         /* ===== CHECKOUT MODAL ===== */
@@ -1164,6 +1252,11 @@
             .checkout-content {
                 width: 95%;
             }
+            
+            .broadcast-content {
+                font-size: 14px;
+                padding-right: 30px;
+            }
         }
         
         /* ===== UTILITY CLASSES ===== */
@@ -1198,6 +1291,17 @@
     </style>
 </head>
 <body>
+    <!-- Broadcast Bar -->
+    <div class="broadcast-bar" id="broadcastBar">
+        <div class="broadcast-content">
+            <i class="fas fa-bullhorn broadcast-icon"></i>
+            <span id="broadcastMessage">Loading latest updates...</span>
+        </div>
+        <button class="close-broadcast" id="closeBroadcast">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
     <!-- Mobile Navigation -->
     <nav class="mobile-navbar">
         <div class="mobile-nav-header">
@@ -1205,6 +1309,10 @@
                 <img src="https://res.cloudinary.com/dxbfeespb/image/upload/v1765125485/IMG_0635-removebg-preview_eungpb.png" alt="Fashion Factor Logo">
                 <span>Fashion Factor</span>
             </a>
+            <div class="mobile-cart-icon" id="mobileCartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="mobile-cart-count" id="mobileCartCount">0</span>
+            </div>
             <button class="hamburger-menu" id="hamburgerMenu">
                 <i class="fas fa-bars"></i>
             </button>
@@ -1223,9 +1331,9 @@
                 <i class="fas fa-shopping-bag"></i>
                 <span>Products</span>
             </a></li>
-            <li><a href="#" class="mobile-sidebar-item" id="mobileCartBtn">
+            <li><a href="#" class="mobile-sidebar-item" id="mobileCartBtnSidebar">
                 <i class="fas fa-shopping-cart"></i>
-                <span>Cart (<span id="mobileCartCount">0</span>)</span>
+                <span>Cart (<span id="mobileCartCountSidebar">0</span>)</span>
             </a></li>
         </ul>
     </div>
@@ -1379,6 +1487,11 @@
             <button class="btn btn-primary" id="checkoutBtn" style="width: 100%;">
                 <i class="fas fa-lock"></i> Proceed to Checkout
             </button>
+            <div class="continue-shopping">
+                <button class="btn btn-outline" id="continueShopping">
+                    <i class="fas fa-shopping-bag"></i> Continue Shopping
+                </button>
+            </div>
         </div>
     </div>
     
@@ -1518,20 +1631,26 @@
             PRODUCTS_ENDPOINT: "/products",
             CATEGORIES_ENDPOINT: "/categories",
             ORDERS_ENDPOINT: "/orders",
-            NEWSLETTER_ENDPOINT: "/newsletter/subscribe"
+            NEWSLETTER_ENDPOINT: "/newsletter/subscribe",
+            BROADCASTS_ENDPOINT: "/broadcasts"
         };
 
         // ==============================================
         // DOM ELEMENTS
         // ==============================================
+        // Broadcast Elements
+        const broadcastBar = document.getElementById('broadcastBar');
+        const broadcastMessage = document.getElementById('broadcastMessage');
+        const closeBroadcast = document.getElementById('closeBroadcast');
+
         // Mobile Elements
         const hamburgerMenu = document.getElementById('hamburgerMenu');
         const mobileSidebar = document.getElementById('mobileSidebar');
         const mobileSidebarOverlay = document.getElementById('mobileSidebarOverlay');
         const mobileCartBtn = document.getElementById('mobileCartBtn');
+        const mobileCartBtnSidebar = document.getElementById('mobileCartBtnSidebar');
         const mobileCartCount = document.getElementById('mobileCartCount');
-        const mobileUserInitials = document.getElementById('mobileUserInitials');
-        const mobileUserName = document.getElementById('mobileUserName');
+        const mobileCartCountSidebar = document.getElementById('mobileCartCountSidebar');
 
         // Desktop Elements
         const cartBtn = document.getElementById('cartBtn');
@@ -1546,6 +1665,7 @@
         const cartFooter = document.getElementById('cartFooter');
         const cartSummary = document.getElementById('cartSummary');
         const checkoutBtn = document.getElementById('checkoutBtn');
+        const continueShopping = document.getElementById('continueShopping');
 
         // Checkout Elements
         const checkoutModal = document.getElementById('checkoutModal');
@@ -1591,18 +1711,21 @@
         // ==============================================
         let products = [];
         let categories = [];
+        let broadcasts = [];
         let cart = [];
         let user = null;
         let isMobile = window.innerWidth <= 1024;
         let heroSlideInterval;
         let currentHeroSlide = 0;
+        let currentBroadcastIndex = 0;
+        let broadcastInterval;
 
         // ==============================================
         // CART MANAGEMENT
         // ==============================================
         class CartManager {
             constructor() {
-                this.CART_KEY = 'fashion_factor_cart';
+                this.CART_KEY = 'fashion_factor_cart_v2';
                 this.loadCart();
             }
 
@@ -1639,6 +1762,7 @@
                     this.cart.push({
                         productId: product.id,
                         productName: product.name,
+                        productDescription: product.description || 'No description',
                         price: parseFloat(product.price),
                         image: firstImage,
                         quantity: quantity,
@@ -1667,8 +1791,13 @@
             }
 
             removeFromCart(productId) {
-                this.cart = this.cart.filter(item => item.productId != productId);
-                this.saveCart();
+                const itemIndex = this.cart.findIndex(item => item.productId == productId);
+                if (itemIndex > -1) {
+                    const itemName = this.cart[itemIndex].productName;
+                    this.cart.splice(itemIndex, 1);
+                    this.saveCart();
+                    showNotification(`${itemName} removed from cart`, 'success');
+                }
             }
 
             clearCart() {
@@ -1686,8 +1815,19 @@
 
             getTotal() {
                 const subtotal = this.getSubtotal();
-                const shipping = subtotal > 0 ? 1500 : 0; // Fixed shipping fee
+                const shipping = subtotal > 0 ? 1500 : 0;
                 return subtotal + shipping;
+            }
+
+            getCartItemsForCheckout() {
+                return this.cart.map(item => ({
+                    productId: item.productId,
+                    productName: item.productName,
+                    productDescription: item.productDescription,
+                    price: item.price,
+                    quantity: item.quantity,
+                    image: item.image
+                }));
             }
 
             updateCartDisplay() {
@@ -1698,6 +1838,7 @@
 
                 // Update cart counts
                 mobileCartCount.textContent = itemCount;
+                mobileCartCountSidebar.textContent = itemCount;
                 desktopCartCount.textContent = itemCount;
 
                 // Update cart sidebar
@@ -1796,6 +1937,7 @@
         async function initApp() {
             setupEventListeners();
             updateCurrentYear();
+            await loadBroadcasts();
             await loadCategories();
             await loadProducts();
             updateUserInfo();
@@ -1813,6 +1955,12 @@
         // EVENT LISTENERS
         // ==============================================
         function setupEventListeners() {
+            // Broadcast bar
+            closeBroadcast.addEventListener('click', () => {
+                broadcastBar.classList.remove('active');
+                localStorage.setItem('broadcast_closed', 'true');
+            });
+
             // Mobile sidebar
             hamburgerMenu.addEventListener('click', toggleMobileSidebar);
             mobileSidebarOverlay.addEventListener('click', closeMobileSidebar);
@@ -1820,8 +1968,13 @@
             // Cart
             cartBtn.addEventListener('click', openCart);
             mobileCartBtn.addEventListener('click', openCart);
+            mobileCartBtnSidebar.addEventListener('click', () => {
+                openCart();
+                closeMobileSidebar();
+            });
             closeCart.addEventListener('click', closeCartFunc);
             cartOverlay.addEventListener('click', closeCartFunc);
+            continueShopping.addEventListener('click', closeCartFunc);
 
             // Checkout
             checkoutBtn.addEventListener('click', openCheckout);
@@ -1870,6 +2023,52 @@
         }
 
         // ==============================================
+        // BROADCAST FUNCTIONS
+        // ==============================================
+        async function loadBroadcasts() {
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}`);
+                if (!response.ok) throw new Error('Failed to load broadcasts');
+                
+                broadcasts = await response.json();
+                
+                // Filter active broadcasts
+                const activeBroadcasts = broadcasts.filter(broadcast => broadcast.isActive);
+                
+                if (activeBroadcasts.length > 0) {
+                    // Check if user closed broadcast before
+                    const broadcastClosed = localStorage.getItem('broadcast_closed');
+                    if (!broadcastClosed) {
+                        startBroadcastRotation(activeBroadcasts);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading broadcasts:', error);
+            }
+        }
+
+        function startBroadcastRotation(activeBroadcasts) {
+            if (activeBroadcasts.length === 0) return;
+            
+            broadcastBar.classList.add('active');
+            
+            // Show first broadcast
+            showBroadcast(activeBroadcasts[0]);
+            
+            // Rotate broadcasts every 10 seconds
+            if (activeBroadcasts.length > 1) {
+                broadcastInterval = setInterval(() => {
+                    currentBroadcastIndex = (currentBroadcastIndex + 1) % activeBroadcasts.length;
+                    showBroadcast(activeBroadcasts[currentBroadcastIndex]);
+                }, 10000);
+            }
+        }
+
+        function showBroadcast(broadcast) {
+            broadcastMessage.textContent = `${broadcast.title}: ${broadcast.message}`;
+        }
+
+        // ==============================================
         // DATA LOADING FUNCTIONS
         // ==============================================
         async function loadCategories() {
@@ -1894,7 +2093,7 @@
                 
                 products = await response.json();
                 renderProducts();
-                populateCategoryFilter(); // Call this after products are loaded
+                populateCategoryFilter();
             } catch (error) {
                 console.error('Error loading products:', error);
                 showNotification('Failed to load products', 'error');
@@ -1922,6 +2121,7 @@
                 const productImages = product.ProductImages || [];
                 const mainImage = productImages.length > 0 ? productImages[0].url : 'https://via.placeholder.com/400x300?text=No+Image';
                 const categoryName = product.Category ? product.Category.name : 'Uncategorized';
+                const description = product.description || 'No description available';
                 
                 const stockStatus = product.stock > 0 ? 'In Stock' : 'Out of Stock';
                 const stockClass = product.stock > 0 ? 'success-green' : 'error-red';
@@ -1952,6 +2152,7 @@
                         <div class="product-content">
                             <span class="product-category">${categoryName}</span>
                             <h3 class="product-name">${product.name}</h3>
+                            <p class="product-description">${description}</p>
                             <div class="product-price">
                                 ₦${parseFloat(product.price).toLocaleString()}
                             </div>
@@ -2312,14 +2513,14 @@
             // Save email for next time
             localStorage.setItem('user_email', email);
             
-            // Prepare order data
+            // Prepare order data with product names
             const orderData = {
                 userName: name,
                 email: email,
                 phone: phone,
                 city: city,
                 address: address,
-                cartItems: cartManager.cart,
+                cartItems: cartManager.getCartItemsForCheckout(),
                 totalAmount: cartManager.getTotal()
             };
             
