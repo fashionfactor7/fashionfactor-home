@@ -1195,7 +1195,7 @@
         <div class="broadcast-wrapper">
             <div class="broadcast-content" id="broadcastContent">
                 <i class="fas fa-bullhorn broadcast-icon"></i>
-                <span id="broadcastMessage">🎉 Welcome to Fashion Factor! New Collection 2024 Now Available - Get 10% off your first order!</span>
+                <span id="broadcastMessage">Loading broadcasts...</span>
             </div>
         </div>
         <button class="close-broadcast" id="closeBroadcast">
@@ -1469,15 +1469,96 @@
         // Available sizes
         const AVAILABLE_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
 
-        // Sample broadcast messages
-        const BROADCAST_MESSAGES = [
-            "🎉 Welcome to Fashion Factor! New Collection 2024 Now Available",
-            "🚚 Free shipping on orders over ₦50,000",
-            "🔥 Limited Time Offer: Get 15% off on all summer collections",
-            "⭐ Exclusive member discounts available - Sign up now!",
-            "📦 Same day delivery available in Lagos",
-            "👑 Premium quality guaranteed on all products"
-        ];
+        // ==============================================
+        // BROADCAST MANAGEMENT
+        // ==============================================
+        class BroadcastManager {
+            constructor() {
+                this.broadcasts = [];
+                this.currentBroadcastIndex = 0;
+                this.broadcastInterval = null;
+            }
+
+            async loadBroadcasts() {
+                try {
+                    const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}`);
+                    if (!response.ok) throw new Error('Failed to load broadcasts');
+                    
+                    this.broadcasts = await response.json();
+                    
+                    // Filter only active broadcasts
+                    this.broadcasts = this.broadcasts.filter(broadcast => broadcast.isActive === true);
+                    
+                    if (this.broadcasts.length > 0) {
+                        this.startBroadcast();
+                    } else {
+                        // Use fallback messages if no broadcasts from server
+                        this.broadcasts = [
+                            { title: "Welcome", message: "🎉 Welcome to Fashion Factor! New Collection 2024 Now Available" },
+                            { title: "Shipping", message: "🚚 Free shipping on orders over ₦50,000" },
+                            { title: "Discount", message: "🔥 Limited Time Offer: Get 15% off on all summer collections" },
+                            { title: "Membership", message: "⭐ Exclusive member discounts available - Sign up now!" },
+                            { title: "Delivery", message: "📦 Same day delivery available in Lagos" },
+                            { title: "Quality", message: "👑 Premium quality guaranteed on all products" }
+                        ];
+                        this.startBroadcast();
+                    }
+                } catch (error) {
+                    console.error('Error loading broadcasts:', error);
+                    // Use fallback messages
+                    this.broadcasts = [
+                        { title: "Welcome", message: "🎉 Welcome to Fashion Factor! New Collection 2024 Now Available" },
+                        { title: "Shipping", message: "🚚 Free shipping on orders over ₦50,000" },
+                        { title: "Discount", message: "🔥 Limited Time Offer: Get 15% off on all summer collections" },
+                        { title: "Membership", message: "⭐ Exclusive member discounts available - Sign up now!" },
+                        { title: "Delivery", message: "📦 Same day delivery available in Lagos" },
+                        { title: "Quality", message: "👑 Premium quality guaranteed on all products" }
+                    ];
+                    this.startBroadcast();
+                }
+            }
+
+            startBroadcast() {
+                // Check if user closed broadcast before
+                const broadcastClosed = localStorage.getItem('broadcast_closed');
+                if (!broadcastClosed) {
+                    broadcastBar.style.display = 'block';
+                    this.showCurrentBroadcast();
+                    
+                    // Change message every 10 seconds
+                    this.broadcastInterval = setInterval(() => {
+                        this.showNextBroadcast();
+                    }, 10000);
+                } else {
+                    broadcastBar.style.display = 'none';
+                }
+            }
+
+            showCurrentBroadcast() {
+                if (this.broadcasts.length === 0) return;
+                
+                const broadcast = this.broadcasts[this.currentBroadcastIndex];
+                broadcastMessage.textContent = broadcast.message;
+                
+                // Reset animation
+                broadcastContent.style.animation = 'none';
+                void broadcastContent.offsetWidth; // Trigger reflow
+                broadcastContent.style.animation = 'scrollNews 30s linear infinite';
+            }
+
+            showNextBroadcast() {
+                if (this.broadcasts.length === 0) return;
+                
+                this.currentBroadcastIndex = (this.currentBroadcastIndex + 1) % this.broadcasts.length;
+                this.showCurrentBroadcast();
+            }
+
+            stopBroadcast() {
+                if (this.broadcastInterval) {
+                    clearInterval(this.broadcastInterval);
+                }
+            }
+        }
 
         // ==============================================
         // CART MANAGEMENT (LocalStorage + Server Sync)
@@ -1655,12 +1736,11 @@
         // GLOBAL STATE
         // ==============================================
         const cartManager = new CartManager();
+        const broadcastManager = new BroadcastManager();
         let products = [];
         let categories = [];
         let heroSlideInterval;
         let currentHeroSlide = 0;
-        let broadcastInterval;
-        let currentBroadcastIndex = 0;
 
         // Track selected size for each product
         let selectedSizes = {};
@@ -1783,8 +1863,10 @@
             updateCartDisplay();
             updateCurrentYear();
             
-            // Always show broadcast and newsletter on page load
-            startBroadcast();
+            // Load broadcasts from server
+            await broadcastManager.loadBroadcasts();
+            
+            // Always show newsletter on page load
             startHeroSlider();
             
             // Show newsletter modal immediately
@@ -1804,6 +1886,7 @@
             closeBroadcast.addEventListener('click', () => {
                 broadcastBar.style.display = 'none';
                 localStorage.setItem('broadcast_closed', 'true');
+                broadcastManager.stopBroadcast();
             });
 
             // Cart toggle
@@ -1873,33 +1956,6 @@
             mobileNav.classList.remove('active');
             cartOverlay.classList.remove('active');
             document.body.style.overflow = '';
-        }
-
-        // ==============================================
-        // BROADCAST FUNCTIONS
-        // ==============================================
-        function startBroadcast() {
-            // Check if user closed broadcast before
-            const broadcastClosed = localStorage.getItem('broadcast_closed');
-            if (!broadcastClosed) {
-                broadcastBar.style.display = 'block';
-                rotateBroadcastMessages();
-                
-                // Change message every 10 seconds
-                broadcastInterval = setInterval(rotateBroadcastMessages, 10000);
-            } else {
-                broadcastBar.style.display = 'none';
-            }
-        }
-
-        function rotateBroadcastMessages() {
-            currentBroadcastIndex = (currentBroadcastIndex + 1) % BROADCAST_MESSAGES.length;
-            broadcastMessage.textContent = BROADCAST_MESSAGES[currentBroadcastIndex];
-            
-            // Reset animation
-            broadcastContent.style.animation = 'none';
-            void broadcastContent.offsetWidth; // Trigger reflow
-            broadcastContent.style.animation = 'scrollNews 30s linear infinite';
         }
 
         // ==============================================
@@ -2590,3 +2646,4 @@
     </script>
 </body>
 </html>
+
