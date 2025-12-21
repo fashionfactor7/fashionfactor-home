@@ -3124,7 +3124,7 @@
             }
         } catch (error) {
             console.error('Newsletter error:', error);
-            showNotification('Failed to subscribe. Please try again.', 'error');
+            showNotification('Email already subscribed. Please check your mailbox for update.', 'error');
         } finally {
             showLoading(false);
         }
@@ -3485,4 +3485,5 @@
         ];
     }
 </script>
+
 
