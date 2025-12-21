@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fashion Factor | Premium Fashion Store</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
+        /* ==============================================
+           BASE STYLES
+        ============================================== */
+        
         * {
             margin: 0;
             padding: 0;
@@ -36,6 +40,7 @@
             background: var(--primary-white);
             color: var(--dark-gray);
             line-height: 1.6;
+            padding-bottom: 50px; /* Space for news ticker */
         }
 
         .container {
@@ -44,68 +49,53 @@
             padding: 0 20px;
         }
 
-        /* ===== BROADCAST BAR ===== */
-        .broadcast-bar {
-            background: var(--accent-color);
-            color: var(--primary-white);
-            padding: 10px 0;
-            position: relative;
+        /* ===== BROADCAST TICKER ===== */
+        .news-ticker {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background: #111;
+            color: #fff;
             overflow: hidden;
-            height: 40px;
-            z-index: 1001;
-        }
-
-        .broadcast-wrapper {
-            position: relative;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .broadcast-content {
-            position: absolute;
-            white-space: nowrap;
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-weight: 500;
-            animation: scrollNews 30s linear infinite;
+            z-index: 9999;
+            border-top: 2px solid var(--accent-color);
+        }
+
+        .news-track {
+            white-space: nowrap;
             padding-left: 100%;
+            display: inline-block;
+            animation: scroll-left 20s linear infinite;
         }
 
-        .broadcast-content:hover {
-            animation-play-state: paused;
+        .news-item {
+            display: inline-block;
+            margin-right: 60px;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 5px 0;
         }
 
-        .broadcast-icon {
-            animation: pulse 1.5s infinite;
+        .news-item i {
+            margin-right: 8px;
+            color: var(--accent-color);
         }
 
-        .close-broadcast {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: var(--primary-white);
-            font-size: 16px;
-            cursor: pointer;
-            z-index: 1002;
-        }
-
-        @keyframes scrollNews {
+        @keyframes scroll-left {
             0% {
-                transform: translateX(100%);
+                transform: translateX(0);
             }
             100% {
                 transform: translateX(-100%);
             }
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.6; }
-            50% { opacity: 1; }
-            100% { opacity: 0.6; }
+        /* Pause scrolling on hover */
+        .news-ticker:hover .news-track {
+            animation-play-state: paused;
         }
 
         /* ===== HEADER & NAVIGATION ===== */
@@ -184,7 +174,6 @@
             overflow: hidden;
             background: var(--primary-black);
             margin-bottom: 50px;
-            /* REMOVED BORDER RADIUS FOR SQUARE EDGES */
         }
 
         .hero-slide {
@@ -260,6 +249,116 @@
             transform: scale(1.2);
         }
 
+        /* ===== PRODUCT IMAGE GALLERY ===== */
+        .product-gallery {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .product-image-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .product-image-slide.active {
+            opacity: 1;
+        }
+
+        .product-gallery-controls {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .product-gallery-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .product-gallery-dot.active {
+            background: var(--accent-color);
+            transform: scale(1.3);
+        }
+
+        .product-gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .product-gallery:hover .product-gallery-nav {
+            opacity: 1;
+        }
+
+        .product-gallery-nav:hover {
+            background: var(--accent-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .product-gallery-prev {
+            left: 10px;
+        }
+
+        .product-gallery-next {
+            right: 10px;
+        }
+
+        .product-gallery-nav i {
+            font-size: 14px;
+        }
+
+        .product-gallery-counter {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
         /* ===== BUTTONS ===== */
         .btn {
             display: inline-block;
@@ -311,6 +410,81 @@
             color: var(--primary-white);
         }
 
+        /* ===== ADDRESS TYPE SELECTOR ===== */
+        .address-type-selector {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .address-type-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .address-type-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .address-type-option {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .address-type-option input[type="radio"] {
+            display: none;
+        }
+
+        .address-type-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: var(--primary-white);
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            height: 100%;
+        }
+
+        .address-type-label:hover {
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-light);
+        }
+
+        .address-type-option input[type="radio"]:checked + .address-type-label {
+            border-color: var(--accent-color);
+            background: rgba(255, 51, 102, 0.05);
+            box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.1);
+        }
+
+        .address-type-icon {
+            font-size: 24px;
+            color: var(--accent-color);
+        }
+
+        .address-type-text h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--dark-gray);
+        }
+
+        .address-type-text p {
+            font-size: 13px;
+            color: var(--dark-gray);
+            opacity: 0.8;
+        }
+
         /* ===== PRODUCTS GRID ===== */
         .section-title {
             font-size: 32px;
@@ -358,12 +532,6 @@
             box-shadow: var(--shadow-dark);
         }
 
-        .product-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
         .product-content {
             padding: 20px;
         }
@@ -393,7 +561,7 @@
             margin-bottom: 15px;
         }
 
-        /* UPDATED STOCK DISPLAY - ICON ONLY */
+        /* UPDATED STOCK DISPLAY */
         .product-stock {
             font-size: 14px;
             margin-bottom: 15px;
@@ -705,7 +873,7 @@
         .checkout-content {
             background: var(--primary-white);
             width: 90%;
-            max-width: 500px;
+            max-width: 600px;
             border-radius: 12px;
             overflow: hidden;
             transform: translateY(20px);
@@ -746,19 +914,43 @@
             color: var(--dark-gray);
         }
 
-        .form-input {
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-input,
+        .form-select {
             width: 100%;
             padding: 12px 15px;
             border: 2px solid var(--medium-gray);
             border-radius: 8px;
             font-size: 16px;
             transition: var(--transition-fast);
+            background-color: var(--primary-white);
         }
 
-        .form-input:focus {
+        .form-input:focus,
+        .form-select:focus {
             outline: none;
             border-color: var(--accent-color);
             box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.2);
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
         }
 
         .checkout-summary {
@@ -1041,6 +1233,10 @@
             .products-grid {
                 grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             }
+            
+            .address-type-option {
+                min-width: 150px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -1088,12 +1284,21 @@
                 justify-content: center;
             }
 
-            .broadcast-bar {
-                height: 35px;
+            .news-ticker {
+                height: 40px;
             }
-
-            .broadcast-content {
-                font-size: 14px;
+            
+            .news-item {
+                font-size: 12px;
+                margin-right: 40px;
+            }
+            
+            .address-type-options {
+                flex-direction: column;
+            }
+            
+            .address-type-option {
+                min-width: 100%;
             }
         }
 
@@ -1130,12 +1335,16 @@
                 padding: 20px;
             }
 
-            .broadcast-bar {
-                height: 30px;
+            .news-ticker {
+                height: 35px;
             }
-
-            .broadcast-content {
-                font-size: 12px;
+            
+            .news-item {
+                font-size: 11px;
+                margin-right: 30px;
+            }
+            
+            .news-track {
                 animation-duration: 25s;
             }
         }
@@ -1160,6 +1369,15 @@
 
             .hero-subtitle {
                 font-size: 16px;
+            }
+            
+            .news-ticker {
+                height: 30px;
+            }
+            
+            .news-item {
+                font-size: 10px;
+                margin-right: 20px;
             }
         }
 
@@ -1190,19 +1408,6 @@
     </style>
 </head>
 <body>
-    <!-- Broadcast Bar -->
-    <div class="broadcast-bar" id="broadcastBar">
-        <div class="broadcast-wrapper">
-            <div class="broadcast-content" id="broadcastContent">
-                <i class="fas fa-bullhorn broadcast-icon"></i>
-                <span id="broadcastMessage">Loading broadcasts...</span>
-            </div>
-        </div>
-        <button class="close-broadcast" id="closeBroadcast">
-            <i class="fas fa-times"></i>
-        </button>
-    </div>
-
     <!-- Header -->
     <header>
         <div class="container header-container">
@@ -1236,7 +1441,7 @@
 
     <!-- Hero Slider -->
     <section class="hero-slider" id="home">
-        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')">
+        <div class="hero-slide active" style="background-image: url('https://res.cloudinary.com/dxbfeespb/image/upload/v1766014074/fashionfactor_products/ikduyw89oqt2bqpnfgn2.jpg')">
             <div class="hero-slide-content">
                 <h1 class="hero-title">New Collection</h1>
                 <p class="hero-subtitle">Discover the latest trends in premium fashion with exclusive designs</p>
@@ -1245,7 +1450,7 @@
                 </a>
             </div>
         </div>
-        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')">
+        <div class="hero-slide" style="background-image: url('https://res.cloudinary.com/dxbfeespb/image/upload/v1766014071/fashionfactor_products/cdz1xjcelkufpu1qn08a.jpg')">
             <div class="hero-slide-content">
                 <h1 class="hero-title">Elevate Your Style</h1>
                 <p class="hero-subtitle">Premium quality meets exceptional design for the fashion-forward</p>
@@ -1254,10 +1459,19 @@
                 </a>
             </div>
         </div>
-        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')">
+        <div class="hero-slide" style="background-image: url('https://res.cloudinary.com/dxbfeespb/image/upload/v1766014071/fashionfactor_products/ghqzmaznt0oxe6nlbggy.jpg')">
             <div class="hero-slide-content">
                 <h1 class="hero-title">Limited Edition</h1>
                 <p class="hero-subtitle">Exclusive pieces for those who dare to be different</p>
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-bolt"></i> Shop Exclusive
+                </a>
+            </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('https://res.cloudinary.com/dxbfeespb/image/upload/v1766257612/IMG_0635_qanqfq.jpg')">
+            <div class="hero-slide-content">
+                <h1 class="hero-title">Become A Factor</h1>
+                <p class="hero-subtitle">Exclusive pieces for those who dare to be different, a Factor</p>
                 <a href="#products" class="btn btn-primary">
                     <i class="fas fa-bolt"></i> Shop Exclusive
                 </a>
@@ -1268,6 +1482,7 @@
             <div class="hero-slider-dot active" data-slide="0"></div>
             <div class="hero-slider-dot" data-slide="1"></div>
             <div class="hero-slider-dot" data-slide="2"></div>
+            <div class="hero-slider-dot" data-slide="3"></div>
         </div>
     </section>
 
@@ -1377,9 +1592,103 @@
                         <input type="tel" class="form-input" id="checkoutPhone" required>
                     </div>
                     
+                    <!-- Address Type Selector -->
+                    <div class="address-type-selector">
+                        <div class="address-type-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Select Delivery Location Type
+                        </div>
+                        <div class="address-type-options">
+                            <div class="address-type-option">
+                                <input type="radio" id="addressTypeNigeria" name="addressType" value="nigeria" checked>
+                                <label class="address-type-label" for="addressTypeNigeria">
+                                    <div class="address-type-icon">
+                                        <i class="fas fa-home"></i>
+                                    </div>
+                                    <div class="address-type-text">
+                                        <h4>Nigeria Delivery</h4>
+                                        <p>Get accurate states and LGAs</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="address-type-option">
+                                <input type="radio" id="addressTypeInternational" name="addressType" value="international">
+                                <label class="address-type-label" for="addressTypeInternational">
+                                    <div class="address-type-icon">
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                    <div class="address-type-text">
+                                        <h4>International</h4>
+                                        <p>For shipping outside Nigeria</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Address Fields -->
                     <div class="form-group">
-                        <label class="form-label" for="checkoutAddress">Delivery Address</label>
-                        <textarea class="form-input" id="checkoutAddress" rows="3" required></textarea>
+                        <label class="form-label" for="checkoutStreet">Street Address</label>
+                        <input type="text" class="form-input" id="checkoutStreet" required placeholder="House number, street name">
+                    </div>
+                    
+                    <!-- Nigeria Address Fields (Default) -->
+                    <div id="nigeriaAddressFields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="checkoutStateNG">State</label>
+                                <select class="form-select" id="checkoutStateNG" required>
+                                    <option value="">Select State</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="checkoutCityNG">Local Government Area (LGA)</label>
+                                <select class="form-select" id="checkoutCityNG" required disabled>
+                                    <option value="">Select LGA</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="checkoutPostalCodeNG">Postal Code (Optional)</label>
+                            <input type="text" class="form-input" id="checkoutPostalCodeNG" placeholder="e.g., 100001">
+                        </div>
+                    </div>
+                    
+                    <!-- International Address Fields (Hidden by default) -->
+                    <div id="internationalAddressFields" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="checkoutCountryInt">Country</label>
+                                <select class="form-select" id="checkoutCountryInt" required>
+                                    <option value="">Select Country</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="checkoutStateInt">State/Province</label>
+                                <input type="text" class="form-input" id="checkoutStateInt" placeholder="State or Province">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="checkoutCityInt">City</label>
+                                <input type="text" class="form-input" id="checkoutCityInt" placeholder="City">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="checkoutPostalCodeInt">Postal/ZIP Code</label>
+                                <input type="text" class="form-input" id="checkoutPostalCodeInt" placeholder="e.g., 90210">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Address Details -->
+                    <div class="form-group">
+                        <label class="form-label" for="checkoutAddressDetails">Additional Address Details (Optional)</label>
+                        <textarea class="form-input" id="checkoutAddressDetails" rows="2" placeholder="Apartment, suite, unit, building, floor, etc."></textarea>
                     </div>
                     
                     <div class="checkout-summary" id="checkoutSummary">
@@ -1408,6 +1717,13 @@
     <div class="notification" id="notification">
         <i class="fas fa-check-circle" id="notificationIcon"></i>
         <span id="notificationText"></span>
+    </div>
+
+    <!-- News Ticker -->
+    <div class="news-ticker">
+        <div class="news-track" id="newsTrack">
+            Loading announcements...
+        </div>
     </div>
 
     <!-- Footer -->
@@ -1441,9 +1757,9 @@
                 <div class="footer-column">
                     <h3>Contact Info</h3>
                     <ul class="footer-links">
-                        <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, Lagos</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Porthacourt, Rivers</li>
                         <li><i class="fas fa-phone"></i> +234 123 456 7890</li>
-                        <li><i class="fas fa-envelope"></i> info@fashionfactor.com</li>
+                        <li><i class="fas fa-envelope"></i> info@fashionfactor.online</li>
                     </ul>
                 </div>
             </div>
@@ -1453,600 +1769,1067 @@
         </div>
     </footer>
 
-    <script>
-        // ==============================================
-        // CONFIGURATION
-        // ==============================================
-        const API_CONFIG = {
-            BASE_URL: "https://fashionfactor.onrender.com",
-            PRODUCTS_ENDPOINT: "/products",
-            ORDERS_ENDPOINT: "/orders",
-            CATEGORIES_ENDPOINT: "/categories",
-            NEWSLETTER_ENDPOINT: "/newsletter/subscribe",
-            BROADCASTS_ENDPOINT: "/broadcasts"
-        };
+<script>
+    // ==============================================
+    // CONFIGURATION
+    // ==============================================
+    const API_CONFIG = {
+        BASE_URL: "https://fashionfactor.onrender.com",
+        PRODUCTS_ENDPOINT: "/products",
+        ORDERS_ENDPOINT: "/orders",
+        CATEGORIES_ENDPOINT: "/categories",
+        NEWSLETTER_ENDPOINT: "/newsletter/subscribe",
+        BROADCASTS_ENDPOINT: "/broadcasts"
+    };
 
-        // Available sizes
-        const AVAILABLE_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+    // Nigeria States & LGA API
+    const NIGERIA_API = {
+        BASE: "https://nga-states-lga.onrender.com",
+        STATES: "/fetch",
+        LGAS: "/?state="
+    };
 
-        // ==============================================
-        // BROADCAST MANAGEMENT
-        // ==============================================
-        class BroadcastManager {
-            constructor() {
-                this.broadcasts = [];
-                this.currentBroadcastIndex = 0;
-                this.broadcastInterval = null;
+    // International countries data
+    const INTERNATIONAL_COUNTRIES = [
+        "United States", "United Kingdom", "Canada", "Germany", "France", 
+        "Italy", "Spain", "Australia", "Japan", "China", "South Africa",
+        "Ghana", "Kenya", "Brazil", "Mexico", "India", "United Arab Emirates",
+        "South Korea", "Singapore", "Netherlands"
+    ];
+
+    // Available sizes
+    const AVAILABLE_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+
+    // ==============================================
+    // PRODUCT GALLERY MANAGER
+    // ==============================================
+    class ProductGalleryManager {
+        constructor() {
+            this.galleryIntervals = {};
+        }
+
+        createGallery(productId, images, container) {
+            if (!images || images.length === 0) {
+                container.innerHTML = '<div class="product-image-slide active" style="background-image: url(\'https://via.placeholder.com/400x300?text=No+Image\')"></div>';
+                return null;
             }
 
-            async loadBroadcasts() {
-                try {
-                    const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.BROADCASTS_ENDPOINT}`);
-                    if (!response.ok) throw new Error('Failed to load broadcasts');
-                    
-                    this.broadcasts = await response.json();
-                    
-                    // Filter only active broadcasts
-                    this.broadcasts = this.broadcasts.filter(broadcast => broadcast.isActive === true);
-                    
-                    if (this.broadcasts.length > 0) {
-                        this.startBroadcast();
+            let currentSlide = 0;
+            const totalSlides = images.length;
+            
+            container.innerHTML = `
+                <div class="product-image-container">
+                    ${images.map((image, index) => `
+                        <div class="product-image-slide ${index === 0 ? 'active' : ''}" 
+                             style="background-image: url('${image.url}')">
+                        </div>
+                    `).join('')}
+                    <div class="product-gallery-counter">1/${totalSlides}</div>
+                    ${totalSlides > 1 ? `
+                        <button class="product-gallery-nav product-gallery-prev" data-gallery-id="${productId}">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="product-gallery-nav product-gallery-next" data-gallery-id="${productId}">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    ` : ''}
+                </div>
+                ${totalSlides > 1 ? `
+                    <div class="product-gallery-controls">
+                        ${images.map((_, index) => `
+                            <div class="product-gallery-dot ${index === 0 ? 'active' : ''}" 
+                                 data-gallery-id="${productId}" 
+                                 data-slide="${index}"></div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            `;
+
+            if (totalSlides > 1) {
+                this.setupGalleryEvents(productId, totalSlides, container);
+                this.startAutoSlide(productId, totalSlides);
+            }
+
+            return { currentSlide, totalSlides };
+        }
+
+        setupGalleryEvents(productId, totalSlides, container) {
+            const prevBtn = container.querySelector('.product-gallery-prev');
+            const nextBtn = container.querySelector('.product-gallery-next');
+            const dots = container.querySelectorAll('.product-gallery-dot');
+            const counter = container.querySelector('.product-gallery-counter');
+
+            const updateSlide = (newSlide) => {
+                const slides = container.querySelectorAll('.product-image-slide');
+                slides.forEach(slide => slide.classList.remove('active'));
+                slides[newSlide].classList.add('active');
+
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[newSlide].classList.add('active');
+
+                if (counter) {
+                    counter.textContent = `${newSlide + 1}/${totalSlides}`;
+                }
+
+                this.restartAutoSlide(productId, totalSlides);
+            };
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    const slides = container.querySelectorAll('.product-image-slide');
+                    let newSlide = Array.from(slides).findIndex(slide => slide.classList.contains('active')) - 1;
+                    if (newSlide < 0) newSlide = totalSlides - 1;
+                    updateSlide(newSlide);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    const slides = container.querySelectorAll('.product-image-slide');
+                    let newSlide = Array.from(slides).findIndex(slide => slide.classList.contains('active')) + 1;
+                    if (newSlide >= totalSlides) newSlide = 0;
+                    updateSlide(newSlide);
+                });
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const slideIndex = parseInt(dot.dataset.slide);
+                    updateSlide(slideIndex);
+                });
+            });
+
+            // Touch/swipe support
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            container.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            container.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        if (nextBtn) nextBtn.click();
                     } else {
-                        // Use fallback messages if no broadcasts from server
-                        this.broadcasts = [
-                            { title: "Welcome", message: "🎉 Welcome to Fashion Factor! New Collection 2024 Now Available" },
-                            { title: "Shipping", message: "🚚 Free shipping on orders over ₦50,000" },
-                            { title: "Discount", message: "🔥 Limited Time Offer: Get 15% off on all summer collections" },
-                            { title: "Membership", message: "⭐ Exclusive member discounts available - Sign up now!" },
-                            { title: "Delivery", message: "📦 Same day delivery available in Lagos" },
-                            { title: "Quality", message: "👑 Premium quality guaranteed on all products" }
-                        ];
-                        this.startBroadcast();
+                        if (prevBtn) prevBtn.click();
                     }
-                } catch (error) {
-                    console.error('Error loading broadcasts:', error);
-                    // Use fallback messages
-                    this.broadcasts = [
-                        { title: "Welcome", message: "🎉 Welcome to Fashion Factor! New Collection 2024 Now Available" },
-                        { title: "Shipping", message: "🚚 Free shipping on orders over ₦50,000" },
-                        { title: "Discount", message: "🔥 Limited Time Offer: Get 15% off on all summer collections" },
-                        { title: "Membership", message: "⭐ Exclusive member discounts available - Sign up now!" },
-                        { title: "Delivery", message: "📦 Same day delivery available in Lagos" },
-                        { title: "Quality", message: "👑 Premium quality guaranteed on all products" }
-                    ];
-                    this.startBroadcast();
                 }
-            }
+            }, { passive: true });
 
-            startBroadcast() {
-                // Check if user closed broadcast before
-                const broadcastClosed = localStorage.getItem('broadcast_closed');
-                if (!broadcastClosed) {
-                    broadcastBar.style.display = 'block';
-                    this.showCurrentBroadcast();
-                    
-                    // Change message every 10 seconds
-                    this.broadcastInterval = setInterval(() => {
-                        this.showNextBroadcast();
-                    }, 10000);
-                } else {
-                    broadcastBar.style.display = 'none';
+            container.addEventListener('mouseenter', () => {
+                this.pauseAutoSlide(productId);
+            });
+
+            container.addEventListener('mouseleave', () => {
+                this.restartAutoSlide(productId, totalSlides);
+            });
+        }
+
+        startAutoSlide(productId, totalSlides) {
+            this.galleryIntervals[productId] = setInterval(() => {
+                const container = document.querySelector(`[data-product-id="${productId}"] .product-gallery`);
+                if (!container) return;
+
+                const slides = container.querySelectorAll('.product-image-slide');
+                const dots = container.querySelectorAll('.product-gallery-dot');
+                const counter = container.querySelector('.product-gallery-counter');
+                
+                let currentSlide = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+                let newSlide = (currentSlide + 1) % totalSlides;
+
+                slides.forEach(slide => slide.classList.remove('active'));
+                slides[newSlide].classList.add('active');
+
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[newSlide].classList.add('active');
+
+                if (counter) {
+                    counter.textContent = `${newSlide + 1}/${totalSlides}`;
                 }
-            }
+            }, 5000);
+        }
 
-            showCurrentBroadcast() {
-                if (this.broadcasts.length === 0) return;
-                
-                const broadcast = this.broadcasts[this.currentBroadcastIndex];
-                broadcastMessage.textContent = broadcast.message;
-                
-                // Reset animation
-                broadcastContent.style.animation = 'none';
-                void broadcastContent.offsetWidth; // Trigger reflow
-                broadcastContent.style.animation = 'scrollNews 30s linear infinite';
-            }
-
-            showNextBroadcast() {
-                if (this.broadcasts.length === 0) return;
-                
-                this.currentBroadcastIndex = (this.currentBroadcastIndex + 1) % this.broadcasts.length;
-                this.showCurrentBroadcast();
-            }
-
-            stopBroadcast() {
-                if (this.broadcastInterval) {
-                    clearInterval(this.broadcastInterval);
-                }
+        pauseAutoSlide(productId) {
+            if (this.galleryIntervals[productId]) {
+                clearInterval(this.galleryIntervals[productId]);
             }
         }
 
-        // ==============================================
-        // CART MANAGEMENT (LocalStorage + Server Sync)
-        // ==============================================
-        class CartManager {
-            constructor() {
-                this.CART_KEY = 'fashion_factor_cart_v1';
-                this.SESSION_KEY = 'fashion_factor_session';
-                this.CART_EXPIRY_DAYS = 30;
-                this.cart = this.loadCart();
-                this.listeners = [];
-            }
+        restartAutoSlide(productId, totalSlides) {
+            this.pauseAutoSlide(productId);
+            this.startAutoSlide(productId, totalSlides);
+        }
 
-            getSessionId() {
-                let sessionId = localStorage.getItem(this.SESSION_KEY);
-                if (!sessionId) {
-                    sessionId = 'guest_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-                    localStorage.setItem(this.SESSION_KEY, sessionId);
+        destroyGallery(productId) {
+            this.pauseAutoSlide(productId);
+            delete this.galleryIntervals[productId];
+        }
+    }
+
+    // ==============================================
+    // BROADCAST MANAGER
+    // ==============================================
+    class BroadcastManager {
+        constructor() {
+            this.apiUrl = "https://fashionfactor.onrender.com/broadcasts";
+            this.newsTrack = document.getElementById('newsTrack');
+        }
+
+        async loadBroadcasts() {
+            try {
+                const response = await fetch(this.apiUrl);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
                 }
-                return sessionId;
-            }
+                
+                const broadcasts = await response.json();
+                const activeBroadcasts = broadcasts.filter(b => b.isActive);
 
-            loadCart() {
-                try {
-                    const cartStr = localStorage.getItem(this.CART_KEY);
-                    if (!cartStr) return { items: [], sessionId: this.getSessionId(), lastUpdated: new Date().toISOString() };
-                    
-                    const cartData = JSON.parse(cartStr);
-                    
-                    // Check expiry
-                    if (cartData.expires && cartData.expires < Date.now()) {
-                        localStorage.removeItem(this.CART_KEY);
-                        return { items: [], sessionId: this.getSessionId(), lastUpdated: new Date().toISOString() };
-                    }
-                    
-                    return cartData;
-                } catch (e) {
-                    console.error('Error reading cart:', e);
-                    return { items: [], sessionId: this.getSessionId(), lastUpdated: new Date().toISOString() };
+                if (activeBroadcasts.length === 0) {
+                    this.newsTrack.innerHTML = '<span class="news-item"><i class="fas fa-bell"></i> No announcements at the moment.</span>';
+                    return;
                 }
-            }
 
-            saveCart() {
-                const cartData = {
-                    items: this.cart.items,
-                    sessionId: this.cart.sessionId,
-                    lastUpdated: new Date().toISOString(),
-                    expires: Date.now() + (this.CART_EXPIRY_DAYS * 24 * 60 * 60 * 1000)
+                const newsItems = activeBroadcasts
+                    .map(b => `<span class="news-item"><i class="fas fa-bullhorn"></i> ${b.message}</span>`)
+                    .join("");
+
+                this.newsTrack.innerHTML = newsItems;
+                this.restartAnimation();
+
+            } catch (error) {
+                console.error("Error loading broadcasts:", error);
+                this.useFallbackBroadcasts();
+            }
+        }
+
+        useFallbackBroadcasts() {
+            const fallbackBroadcasts = [
+                "🎉 Welcome to Fashion Factor! New Collection 2024 Now Available",
+                "🚚 Free shipping on orders over ₦50,000",
+                "🔥 Limited Time Offer: Get 15% off on all summer collections",
+                "⭐ Exclusive member discounts available - Sign up now!",
+                "📦 Same day delivery available in Lagos",
+                "👑 Premium quality guaranteed on all products"
+            ];
+
+            const fallbackItems = fallbackBroadcasts
+                .map(msg => `<span class="news-item"><i class="fas fa-bullhorn"></i> ${msg}</span>`)
+                .join("");
+
+            this.newsTrack.innerHTML = fallbackItems;
+            this.restartAnimation();
+        }
+
+        restartAnimation() {
+            this.newsTrack.style.animation = 'none';
+            void this.newsTrack.offsetWidth;
+            this.newsTrack.style.animation = 'scroll-left 20s linear infinite';
+        }
+    }
+
+    // ==============================================
+    // LOCATION MANAGEMENT
+    // ==============================================
+    class LocationManager {
+        constructor() {
+            this.nigeriaStates = [];
+            this.nigeriaLGAs = {};
+            this.addressType = 'nigeria';
+            this.isInitialized = false;
+        }
+
+        async initialize() {
+            try {
+                await this.loadNigeriaStates();
+                this.populateInternationalCountries();
+                this.isInitialized = true;
+            } catch (error) {
+                console.error('Error initializing location manager:', error);
+                this.loadFallbackData();
+            }
+        }
+
+        async loadNigeriaStates() {
+            try {
+                const response = await fetch(`${NIGERIA_API.BASE}${NIGERIA_API.STATES}`);
+                
+                if (!response.ok) {
+                    throw new Error(`Failed to load Nigeria states: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (Array.isArray(data)) {
+                    this.nigeriaStates = data;
+                } else if (data.states && Array.isArray(data.states)) {
+                    this.nigeriaStates = data.states;
+                } else if (typeof data === 'object') {
+                    this.nigeriaStates = Object.keys(data).map(state => ({
+                        name: state,
+                        lgAs: data[state] || []
+                    }));
+                }
+                
+                this.populateNigeriaStates();
+                // REMOVED: autoSelectLagos() - User must select state manually
+                
+            } catch (error) {
+                console.error('Error loading Nigeria states:', error);
+                this.loadFallbackNigeriaStates();
+            }
+        }
+
+        populateNigeriaStates() {
+            const stateSelect = document.getElementById('checkoutStateNG');
+            stateSelect.innerHTML = '<option value="">Select State</option>';
+            
+            this.nigeriaStates.sort((a, b) => {
+                const nameA = a.name || a;
+                const nameB = b.name || b;
+                return nameA.localeCompare(nameB);
+            });
+            
+            this.nigeriaStates.forEach(state => {
+                const stateName = state.name || state;
+                const option = document.createElement('option');
+                option.value = stateName;
+                option.textContent = stateName;
+                option.dataset.stateData = JSON.stringify(state);
+                stateSelect.appendChild(option);
+            });
+        }
+
+        async loadLGAsForState(stateName) {
+            try {
+                const response = await fetch(`${NIGERIA_API.BASE}${NIGERIA_API.LGAS}${encodeURIComponent(stateName)}`);
+                
+                if (!response.ok) {
+                    throw new Error(`Failed to load LGAs: ${response.status}`);
+                }
+                
+                let data = await response.json();
+                let lgas = [];
+                
+                if (Array.isArray(data)) {
+                    lgas = data;
+                } else if (data.lgAs && Array.isArray(data.lgAs)) {
+                    lgas = data.lgAs;
+                } else if (typeof data === 'object' && data[stateName]) {
+                    lgas = data[stateName];
+                } else if (typeof data === 'string') {
+                    lgas = data.split(',').map(lga => lga.trim());
+                }
+                
+                this.nigeriaLGAs[stateName] = lgas;
+                this.populateNigeriaLGAs(stateName);
+                
+            } catch (error) {
+                console.error('Error loading LGAs:', error);
+                this.loadFallbackLGAs(stateName);
+            }
+        }
+
+        populateNigeriaLGAs(stateName) {
+            const lgaSelect = document.getElementById('checkoutCityNG');
+            lgaSelect.innerHTML = '<option value="">Select LGA</option>';
+            
+            const lgas = this.nigeriaLGAs[stateName] || [];
+            
+            if (lgas.length > 0) {
+                lgas.forEach(lga => {
+                    const lgaName = typeof lga === 'object' ? lga.name || lga : lga;
+                    const option = document.createElement('option');
+                    option.value = lgaName;
+                    option.textContent = lgaName;
+                    lgaSelect.appendChild(option);
+                });
+                
+                lgaSelect.disabled = false;
+                // REMOVED: Auto-selecting first LGA - User must select manually
+            } else {
+                lgaSelect.innerHTML = '<option value="">No LGAs found</option>';
+                lgaSelect.disabled = true;
+            }
+        }
+
+        populateInternationalCountries() {
+            const countrySelect = document.getElementById('checkoutCountryInt');
+            countrySelect.innerHTML = '<option value="">Select Country</option>';
+            
+            INTERNATIONAL_COUNTRIES.sort((a, b) => a.localeCompare(b));
+            
+            INTERNATIONAL_COUNTRIES.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country;
+                option.textContent = country;
+                countrySelect.appendChild(option);
+            });
+        }
+
+        loadFallbackData() {
+            this.loadFallbackNigeriaStates();
+            this.populateInternationalCountries();
+        }
+
+        loadFallbackNigeriaStates() {
+            const fallbackStates = [
+                "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", 
+                "Bayelsa", "Benue", "Borno", "Cross River", "Delta", 
+                "Ebonyi", "Edo", "Ekiti", "Enugu", "Federal Capital Territory",
+                "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", 
+                "Kebbi", "Kogi", "Kwara", "Lagos", "Nasarawa", "Niger", 
+                "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", 
+                "Sokoto", "Taraba", "Yobe", "Zamfara"
+            ];
+            
+            this.nigeriaStates = fallbackStates;
+            this.populateNigeriaStates();
+        }
+
+        loadFallbackLGAs(stateName) {
+            const fallbackLGAs = {
+                "Lagos": ["Agege", "Ajeromi-Ifelodun", "Alimosho", "Amuwo-Odofin", "Apapa", "Badagry", "Epe", "Eti-Osa", "Ibeju-Lekki", "Ifako-Ijaiye", "Ikeja", "Ikorodu", "Kosofe", "Lagos Island", "Lagos Mainland", "Mushin", "Ojo", "Oshodi-Isolo", "Shomolu", "Surulere"],
+                "Abuja": ["Abaji", "Bwari", "Gwagwalada", "Kuje", "Kwali", "Municipal Area Council"]
+            };
+            
+            this.nigeriaLGAs[stateName] = fallbackLGAs[stateName] || ["Central LGA", "North LGA", "South LGA", "East LGA", "West LGA"];
+            this.populateNigeriaLGAs(stateName);
+        }
+
+        async onNigeriaStateChange(stateName) {
+            const lgaSelect = document.getElementById('checkoutCityNG');
+            
+            if (!stateName) {
+                lgaSelect.innerHTML = '<option value="">Select LGA</option>';
+                lgaSelect.disabled = true;
+                return;
+            }
+            
+            if (this.nigeriaLGAs[stateName]) {
+                this.populateNigeriaLGAs(stateName);
+            } else {
+                await this.loadLGAsForState(stateName);
+            }
+        }
+
+        switchAddressType(type) {
+            this.addressType = type;
+            
+            const nigeriaFields = document.getElementById('nigeriaAddressFields');
+            const internationalFields = document.getElementById('internationalAddressFields');
+            
+            if (type === 'nigeria') {
+                nigeriaFields.style.display = 'block';
+                internationalFields.style.display = 'none';
+                
+                document.getElementById('checkoutStateNG').required = true;
+                document.getElementById('checkoutCityNG').required = true;
+                document.getElementById('checkoutCountryInt').required = false;
+                document.getElementById('checkoutStateInt').required = false;
+                document.getElementById('checkoutCityInt').required = false;
+                
+                // Reset Nigeria fields when switching back
+                document.getElementById('checkoutStateNG').value = '';
+                document.getElementById('checkoutCityNG').innerHTML = '<option value="">Select LGA</option>';
+                document.getElementById('checkoutCityNG').disabled = true;
+            } else {
+                nigeriaFields.style.display = 'none';
+                internationalFields.style.display = 'block';
+                
+                document.getElementById('checkoutStateNG').required = false;
+                document.getElementById('checkoutCityNG').required = false;
+                document.getElementById('checkoutCountryInt').required = true;
+                document.getElementById('checkoutStateInt').required = true;
+                document.getElementById('checkoutCityInt').required = true;
+                
+                // Reset International fields
+                document.getElementById('checkoutCountryInt').value = '';
+                document.getElementById('checkoutStateInt').value = '';
+                document.getElementById('checkoutCityInt').value = '';
+            }
+        }
+
+        getFullAddress() {
+            let address = document.getElementById('checkoutStreet').value;
+            const additional = document.getElementById('checkoutAddressDetails').value;
+            
+            if (this.addressType === 'nigeria') {
+                const state = document.getElementById('checkoutStateNG').value;
+                const lga = document.getElementById('checkoutCityNG').value;
+                const postalCode = document.getElementById('checkoutPostalCodeNG').value;
+                
+                if (lga) address += `, ${lga}`;
+                if (state) address += `, ${state} State`;
+                address += ', Nigeria';
+                if (postalCode) address += `, ${postalCode}`;
+            } else {
+                const country = document.getElementById('checkoutCountryInt').value;
+                const state = document.getElementById('checkoutStateInt').value.trim();
+                const city = document.getElementById('checkoutCityInt').value.trim();
+                const postalCode = document.getElementById('checkoutPostalCodeInt').value;
+                
+                if (city) address += `, ${city}`;
+                if (state) address += `, ${state}`;
+                if (country) address += `, ${country}`;
+                if (postalCode) address += `, ${postalCode}`;
+            }
+            
+            if (additional) address += ` (${additional})`;
+            
+            return address;
+        }
+
+        getAddressData() {
+            const addressType = this.addressType;
+            const street = document.getElementById('checkoutStreet').value;
+            const additional = document.getElementById('checkoutAddressDetails').value;
+            
+            if (addressType === 'nigeria') {
+                return {
+                    type: 'nigeria',
+                    street,
+                    state: document.getElementById('checkoutStateNG').value,
+                    lga: document.getElementById('checkoutCityNG').value,
+                    postalCode: document.getElementById('checkoutPostalCodeNG').value,
+                    additionalDetails: additional,
+                    country: 'Nigeria'
                 };
-                
-                localStorage.setItem(this.CART_KEY, JSON.stringify(cartData));
-                this.notifyListeners();
-                
-                // Sync to server in background
-                this.syncToServer(cartData);
+            } else {
+                return {
+                    type: 'international',
+                    street,
+                    country: document.getElementById('checkoutCountryInt').value,
+                    state: document.getElementById('checkoutStateInt').value,
+                    city: document.getElementById('checkoutCityInt').value,
+                    postalCode: document.getElementById('checkoutPostalCodeInt').value,
+                    additionalDetails: additional
+                };
             }
+        }
+    }
 
-            async syncToServer(cartData) {
-                try {
-                    const syncData = {
-                        sessionId: cartData.sessionId,
-                        items: cartData.items.map(item => ({
-                            productId: item.productId,
-                            quantity: item.quantity,
-                            size: item.size
-                        })),
-                        itemCount: cartData.items.length,
-                        totalValue: cartData.items.reduce((sum, item) => sum + (item.price * item.quantity), 0),
-                        timestamp: cartData.lastUpdated
+    // ==============================================
+    // CART MANAGEMENT
+    // ==============================================
+    class CartManager {
+        constructor() {
+            this.CART_KEY = 'fashion_factor_cart_v4';
+            this.SESSION_KEY = 'fashion_factor_session_v4';
+            this.CART_EXPIRY_DAYS = 30;
+            this.cart = this.loadCart();
+            this.listeners = [];
+        }
+
+        getSessionId() {
+            let sessionId = localStorage.getItem(this.SESSION_KEY);
+            if (!sessionId) {
+                sessionId = 'guest_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem(this.SESSION_KEY, sessionId);
+            }
+            return sessionId;
+        }
+
+        loadCart() {
+            try {
+                const cartStr = localStorage.getItem(this.CART_KEY);
+                if (!cartStr) {
+                    return { 
+                        items: [], 
+                        sessionId: this.getSessionId(), 
+                        lastUpdated: new Date().toISOString() 
                     };
-
-                    await fetch(`${API_CONFIG.BASE_URL}/api/cart/sync`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(syncData),
-                        keepalive: true
-                    });
-                } catch (error) {
-                    // Fail silently - localStorage is primary
-                    console.log('Background sync failed');
-                }
-            }
-
-            addItem(product, quantity = 1, size = 'M') {
-                // Check if product with same ID and size already exists in cart
-                const existingIndex = this.cart.items.findIndex(item => 
-                    item.productId === product.id && item.size === size
-                );
-                
-                if (existingIndex > -1) {
-                    this.cart.items[existingIndex].quantity += quantity;
-                    showNotification(`${product.name} (${size}) quantity updated!`, 'success');
-                } else {
-                    this.cart.items.push({
-                        productId: product.id,
-                        quantity,
-                        size,
-                        price: product.price,
-                        name: product.name,
-                        image: product.ProductImages && product.ProductImages.length > 0 ? product.ProductImages[0].url : null,
-                        addedAt: new Date().toISOString(),
-                        stock: product.stock,
-                        category: product.Category?.name || 'Uncategorized'
-                    });
-                    showNotification(`${product.name} (${size}) added to cart!`, 'success');
                 }
                 
-                this.saveCart();
-            }
-
-            updateQuantity(productId, quantity, size) {
-                const itemIndex = this.cart.items.findIndex(item => 
-                    item.productId === productId && item.size === size
-                );
+                const cartData = JSON.parse(cartStr);
                 
-                if (itemIndex > -1) {
-                    // Check if we're trying to add more than available stock
-                    const product = products.find(p => p.id == productId);
-                    if (product && quantity > product.stock) {
-                        showNotification(`Only ${product.stock} items available in stock`, 'error');
-                        return;
-                    }
-                    
-                    if (quantity <= 0) {
-                        const itemName = this.cart.items[itemIndex].name;
-                        const itemSize = this.cart.items[itemIndex].size;
-                        this.cart.items.splice(itemIndex, 1);
-                        showNotification(`${itemName} (${itemSize}) removed from cart`, 'success');
-                    } else {
-                        this.cart.items[itemIndex].quantity = quantity;
-                        showNotification('Cart updated', 'success');
-                    }
-                    
-                    this.saveCart();
+                if (cartData.expires && cartData.expires < Date.now()) {
+                    localStorage.removeItem(this.CART_KEY);
+                    return { 
+                        items: [], 
+                        sessionId: this.getSessionId(), 
+                        lastUpdated: new Date().toISOString() 
+                    };
                 }
-            }
-
-            removeItem(productId, size) {
-                const itemIndex = this.cart.items.findIndex(item => 
-                    item.productId === productId && item.size === size
-                );
                 
-                if (itemIndex > -1) {
+                return cartData;
+            } catch (e) {
+                console.error('Error reading cart:', e);
+                return { 
+                    items: [], 
+                    sessionId: this.getSessionId(), 
+                    lastUpdated: new Date().toISOString() 
+                };
+            }
+        }
+
+        saveCart() {
+            const cartData = {
+                items: this.cart.items,
+                sessionId: this.cart.sessionId,
+                lastUpdated: new Date().toISOString(),
+                expires: Date.now() + (this.CART_EXPIRY_DAYS * 24 * 60 * 60 * 1000)
+            };
+            
+            localStorage.setItem(this.CART_KEY, JSON.stringify(cartData));
+            this.notifyListeners();
+            this.syncToServer(cartData);
+        }
+
+        async syncToServer(cartData) {
+            try {
+                const syncData = {
+                    sessionId: cartData.sessionId,
+                    items: cartData.items.map(item => ({
+                        productId: item.productId,
+                        quantity: item.quantity,
+                        size: item.size
+                    })),
+                    itemCount: cartData.items.length,
+                    totalValue: cartData.items.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    timestamp: cartData.lastUpdated
+                };
+
+                await fetch(`${API_CONFIG.BASE_URL}/api/cart/sync`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(syncData),
+                    keepalive: true
+                });
+            } catch (error) {
+                console.log('Background sync failed');
+            }
+        }
+
+        addItem(product, quantity = 1, size = 'M') {
+            const existingIndex = this.cart.items.findIndex(item => 
+                item.productId == product.id && item.size === size
+            );
+            
+            if (existingIndex > -1) {
+                this.cart.items[existingIndex].quantity += quantity;
+                showNotification(`${product.name} (${size}) quantity updated!`, 'success');
+            } else {
+                this.cart.items.push({
+                    productId: product.id,
+                    quantity,
+                    size,
+                    price: product.price,
+                    name: product.name,
+                    image: product.ProductImages && product.ProductImages.length > 0 ? product.ProductImages[0].url : null,
+                    addedAt: new Date().toISOString(),
+                    stock: product.stock,
+                    category: product.Category?.name || 'Uncategorized'
+                });
+                showNotification(`${product.name} (${size}) added to cart!`, 'success');
+            }
+            
+            this.saveCart();
+        }
+
+        updateQuantity(productId, quantity, size) {
+            const itemIndex = this.cart.items.findIndex(item => 
+                item.productId == productId && item.size === size
+            );
+            
+            if (itemIndex > -1) {
+                const product = window.products.find(p => p.id == productId);
+                if (product && quantity > product.stock) {
+                    showNotification(`Only ${product.stock} items available in stock`, 'error');
+                    return;
+                }
+                
+                if (quantity <= 0) {
                     const itemName = this.cart.items[itemIndex].name;
                     const itemSize = this.cart.items[itemIndex].size;
                     this.cart.items.splice(itemIndex, 1);
-                    this.saveCart();
                     showNotification(`${itemName} (${itemSize}) removed from cart`, 'success');
+                } else {
+                    this.cart.items[itemIndex].quantity = quantity;
+                    showNotification('Cart updated', 'success');
                 }
-            }
-
-            clearCart() {
-                this.cart.items = [];
+                
                 this.saveCart();
             }
+        }
 
-            getItemCount() {
-                return this.cart.items.reduce((total, item) => total + item.quantity, 0);
-            }
-
-            getTotal() {
-                return this.cart.items.reduce((total, item) => total + (item.price * item.quantity), 0);
-            }
-
-            addListener(callback) {
-                this.listeners.push(callback);
-            }
-
-            notifyListeners() {
-                this.listeners.forEach(callback => callback(this.cart));
+        removeItem(productId, size) {
+            const itemIndex = this.cart.items.findIndex(item => 
+                item.productId == productId && item.size === size
+            );
+            
+            if (itemIndex > -1) {
+                const itemName = this.cart.items[itemIndex].name;
+                const itemSize = this.cart.items[itemIndex].size;
+                this.cart.items.splice(itemIndex, 1);
+                this.saveCart();
+                showNotification(`${itemName} (${itemSize}) removed from cart`, 'success');
             }
         }
 
-        // ==============================================
-        // GLOBAL STATE
-        // ==============================================
-        const cartManager = new CartManager();
-        const broadcastManager = new BroadcastManager();
-        let products = [];
-        let categories = [];
-        let heroSlideInterval;
-        let currentHeroSlide = 0;
-
-        // Track selected size for each product
-        let selectedSizes = {};
-
-        // ==============================================
-        // DOM ELEMENTS
-        // ==============================================
-        const broadcastBar = document.getElementById('broadcastBar');
-        const broadcastContent = document.getElementById('broadcastContent');
-        const broadcastMessage = document.getElementById('broadcastMessage');
-        const closeBroadcast = document.getElementById('closeBroadcast');
-        
-        const cartIcon = document.getElementById('cartIcon');
-        const cartCount = document.getElementById('cartCount');
-        const cartSidebar = document.getElementById('cartSidebar');
-        const cartOverlay = document.getElementById('cartOverlay');
-        const closeCart = document.getElementById('closeCart');
-        const cartItems = document.getElementById('cartItems');
-        const cartFooter = document.getElementById('cartFooter');
-        const cartTotal = document.getElementById('cartTotal');
-        const checkoutBtn = document.getElementById('checkoutBtn');
-        const continueShopping = document.getElementById('continueShopping');
-        
-        const checkoutModal = document.getElementById('checkoutModal');
-        const cancelCheckout = document.getElementById('cancelCheckout');
-        const checkoutForm = document.getElementById('checkoutForm');
-        const checkoutSummary = document.getElementById('checkoutSummary');
-        const payNowBtn = document.getElementById('payNowBtn');
-        
-        const productsGrid = document.getElementById('productsGrid');
-        const categoryFilter = document.getElementById('categoryFilter');
-        const sortFilter = document.getElementById('sortFilter');
-        
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        const notification = document.getElementById('notification');
-        const notificationText = document.getElementById('notificationText');
-        const notificationIcon = document.getElementById('notificationIcon');
-        
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileNav = document.getElementById('mobileNav');
-        const closeMobileNav = document.getElementById('closeMobileNav');
-        
-        const newsletterModal = document.getElementById('newsletterModal');
-        const closeNewsletter = document.getElementById('closeNewsletter');
-        const skipNewsletter = document.getElementById('skipNewsletter');
-        const newsletterForm = document.getElementById('newsletterForm');
-        const newsletterName = document.getElementById('newsletterName');
-        const newsletterEmail = document.getElementById('newsletterEmail');
-        
-        const heroSlides = document.querySelectorAll('.hero-slide');
-        const heroDots = document.querySelectorAll('.hero-slider-dot');
-        
-        const currentYear = document.getElementById('currentYear');
-
-        // ==============================================
-        // UTILITY FUNCTIONS
-        // ==============================================
-        // Format number with commas (1,000 instead of 1000.00)
-        function formatPrice(price) {
-            // If price is a string, convert to number
-            const numPrice = typeof price === 'string' ? parseFloat(price) : price;
-            
-            // Round to nearest integer
-            const roundedPrice = Math.round(numPrice);
-            
-            // Format with commas
-            return roundedPrice.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        clearCart() {
+            this.cart.items = [];
+            this.saveCart();
         }
 
-        // Format price with Naira symbol
-        function formatPriceWithSymbol(price) {
-            return `₦${formatPrice(price)}`;
+        getItemCount() {
+            return this.cart.items.reduce((total, item) => total + item.quantity, 0);
         }
 
-        function showLoading(show) {
-            if (show) {
-                loadingOverlay.classList.add('active');
-            } else {
-                loadingOverlay.classList.remove('active');
-            }
+        getTotal() {
+            return this.cart.items.reduce((total, item) => total + (item.price * item.quantity), 0);
         }
 
-        function showNotification(message, type = 'success') {
-            notificationText.textContent = message;
-            notification.className = `notification ${type}`;
-            
-            // Set icon based on type
-            if (type === 'success') {
-                notificationIcon.className = 'fas fa-check-circle';
-            } else if (type === 'error') {
-                notificationIcon.className = 'fas fa-exclamation-circle';
-            } else {
-                notificationIcon.className = 'fas fa-info-circle';
-            }
-            
-            notification.classList.add('active');
-            
-            setTimeout(() => {
-                notification.classList.remove('active');
-            }, 5000);
+        addListener(callback) {
+            this.listeners.push(callback);
         }
 
-        function validateEmail(email) {
-            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return re.test(email);
+        notifyListeners() {
+            this.listeners.forEach(callback => callback(this.cart));
         }
+    }
 
-        function updateCurrentYear() {
-            currentYear.textContent = new Date().getFullYear();
+    // ==============================================
+    // GLOBAL STATE
+    // ==============================================
+    const cartManager = new CartManager();
+    const broadcastManager = new BroadcastManager();
+    const locationManager = new LocationManager();
+    const productGalleryManager = new ProductGalleryManager();
+    
+    let products = [];
+    let categories = [];
+    let heroSlideInterval;
+    let currentHeroSlide = 0;
+    let selectedSizes = {};
+
+    // ==============================================
+    // DOM ELEMENTS
+    // ==============================================
+    const cartIcon = document.getElementById('cartIcon');
+    const cartCount = document.getElementById('cartCount');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const closeCart = document.getElementById('closeCart');
+    const cartItems = document.getElementById('cartItems');
+    const cartFooter = document.getElementById('cartFooter');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const continueShopping = document.getElementById('continueShopping');
+    
+    const checkoutModal = document.getElementById('checkoutModal');
+    const cancelCheckout = document.getElementById('cancelCheckout');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const checkoutSummary = document.getElementById('checkoutSummary');
+    const payNowBtn = document.getElementById('payNowBtn');
+    
+    const productsGrid = document.getElementById('productsGrid');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const sortFilter = document.getElementById('sortFilter');
+    
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notificationText');
+    const notificationIcon = document.getElementById('notificationIcon');
+    
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const closeMobileNav = document.getElementById('closeMobileNav');
+    
+    const newsletterModal = document.getElementById('newsletterModal');
+    const closeNewsletter = document.getElementById('closeNewsletter');
+    const skipNewsletter = document.getElementById('skipNewsletter');
+    const newsletterForm = document.getElementById('newsletterForm');
+    
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    const heroDots = document.querySelectorAll('.hero-slider-dot');
+    
+    const currentYear = document.getElementById('currentYear');
+    
+    const addressTypeNigeria = document.getElementById('addressTypeNigeria');
+    const addressTypeInternational = document.getElementById('addressTypeInternational');
+    
+    const checkoutStateNG = document.getElementById('checkoutStateNG');
+    const checkoutCityNG = document.getElementById('checkoutCityNG');
+
+    // ==============================================
+    // UTILITY FUNCTIONS
+    // ==============================================
+    function formatPrice(price) {
+        const numPrice = typeof price === 'string' ? parseFloat(price) : price;
+        const roundedPrice = Math.round(numPrice);
+        return roundedPrice.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function showLoading(show) {
+        if (show) {
+            loadingOverlay.classList.add('active');
+        } else {
+            loadingOverlay.classList.remove('active');
         }
+    }
 
-        // ==============================================
-        // INITIALIZATION
-        // ==============================================
-        document.addEventListener('DOMContentLoaded', initApp);
+    function showNotification(message, type = 'success') {
+        notificationText.textContent = message;
+        notification.className = `notification ${type}`;
+        
+        if (type === 'success') {
+            notificationIcon.className = 'fas fa-check-circle';
+        } else if (type === 'error') {
+            notificationIcon.className = 'fas fa-exclamation-circle';
+        } else {
+            notificationIcon.className = 'fas fa-info-circle';
+        }
+        
+        notification.classList.add('active');
+        
+        setTimeout(() => {
+            notification.classList.remove('active');
+        }, 5000);
+    }
 
-        async function initApp() {
-            setupEventListeners();
-            cartManager.addListener(updateCartDisplay);
-            updateCartDisplay();
-            updateCurrentYear();
-            
-            // Load broadcasts from server
-            await broadcastManager.loadBroadcasts();
-            
-            // Always show newsletter on page load
-            startHeroSlider();
-            
-            // Show newsletter modal immediately
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    function validatePhone(phone) {
+        const re = /^[0-9\-\+\(\)\s]{10,15}$/;
+        return re.test(phone);
+    }
+
+    function updateCurrentYear() {
+        currentYear.textContent = new Date().getFullYear();
+    }
+
+    // ==============================================
+    // INITIALIZATION
+    // ==============================================
+    document.addEventListener('DOMContentLoaded', initApp);
+
+    async function initApp() {
+        console.log('Initializing Fashion Factor App...');
+        
+        // Setup all event listeners first
+        setupEventListeners();
+        
+        // Initialize cart manager
+        cartManager.addListener(updateCartDisplay);
+        updateCartDisplay();
+        
+        updateCurrentYear();
+        
+        startHeroSlider();
+        
+        // Show newsletter modal only if not shown before
+        if (!localStorage.getItem('newsletter_shown')) {
             newsletterModal.classList.add('active');
-            
-            // Load products after newsletter is shown
-            await loadProducts();
-            
-            handlePaystackCallback();
         }
+        
+        // Initialize location manager
+        await locationManager.initialize();
+        
+        // Load broadcasts
+        await broadcastManager.loadBroadcasts();
+        
+        // Load products
+        await loadProducts();
+        
+        // Handle Paystack callback if present in URL
+        handlePaystackCallback();
+        
+        console.log('App initialization complete');
+    }
 
-        // ==============================================
-        // EVENT LISTENERS
-        // ==============================================
-        function setupEventListeners() {
-            // Broadcast bar
-            closeBroadcast.addEventListener('click', () => {
-                broadcastBar.style.display = 'none';
-                localStorage.setItem('broadcast_closed', 'true');
-                broadcastManager.stopBroadcast();
+    // ==============================================
+    // EVENT LISTENERS SETUP
+    // ==============================================
+    function setupEventListeners() {
+        console.log('Setting up event listeners...');
+        
+        // Cart interactions
+        cartIcon.addEventListener('click', openCart);
+        cartOverlay.addEventListener('click', closeCartFunc);
+        closeCart.addEventListener('click', closeCartFunc);
+        
+        // Continue shopping
+        continueShopping.addEventListener('click', closeCartFunc);
+        
+        // Checkout flow
+        checkoutBtn.addEventListener('click', openCheckout);
+        cancelCheckout.addEventListener('click', () => {
+            closeCheckout();
+            openCart();
+        });
+        
+        // Checkout form submission
+        checkoutForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleCheckoutSubmit(e);
+        });
+        
+        // Address type selection
+        addressTypeNigeria.addEventListener('change', () => {
+            locationManager.switchAddressType('nigeria');
+        });
+        
+        addressTypeInternational.addEventListener('change', () => {
+            locationManager.switchAddressType('international');
+        });
+        
+        // Nigeria state change
+        checkoutStateNG.addEventListener('change', async (e) => {
+            await locationManager.onNigeriaStateChange(e.target.value);
+        });
+        
+        // Mobile navigation
+        mobileMenuBtn.addEventListener('click', openMobileNav);
+        closeMobileNav.addEventListener('click', closeMobileNavFunc);
+        cartOverlay.addEventListener('click', closeMobileNavFunc);
+        
+        // Newsletter
+        closeNewsletter.addEventListener('click', closeNewsletterModal);
+        skipNewsletter.addEventListener('click', closeNewsletterModal);
+        newsletterForm.addEventListener('submit', handleNewsletterSubmit);
+        
+        // Hero slider dots
+        heroDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const slideIndex = parseInt(dot.dataset.slide);
+                showHeroSlide(slideIndex);
             });
-
-            // Cart toggle
-            cartIcon.addEventListener('click', openCart);
-            cartOverlay.addEventListener('click', closeCartFunc);
-            closeCart.addEventListener('click', closeCartFunc);
-            
-            // Continue shopping
-            continueShopping.addEventListener('click', closeCartFunc);
-            
-            // Checkout
-            checkoutBtn.addEventListener('click', openCheckout);
-            cancelCheckout.addEventListener('click', () => {
+        });
+        
+        // Filters
+        categoryFilter.addEventListener('change', filterProducts);
+        sortFilter.addEventListener('change', filterProducts);
+        
+        // Close modals on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCartFunc();
                 closeCheckout();
-                openCart();
-            });
-            checkoutForm.addEventListener('submit', handleCheckoutSubmit);
-            
-            // Mobile navigation
-            mobileMenuBtn.addEventListener('click', openMobileNav);
-            closeMobileNav.addEventListener('click', closeMobileNavFunc);
-            cartOverlay.addEventListener('click', closeMobileNavFunc);
-            
-            // Newsletter
-            closeNewsletter.addEventListener('click', closeNewsletterModal);
-            skipNewsletter.addEventListener('click', closeNewsletterModal);
-            newsletterForm.addEventListener('submit', handleNewsletterSubmit);
-            
-            // Hero slider dots
-            heroDots.forEach(dot => {
-                dot.addEventListener('click', () => {
-                    const slideIndex = parseInt(dot.dataset.slide);
-                    showHeroSlide(slideIndex);
-                });
-            });
-            
-            // Filters
-            categoryFilter.addEventListener('change', filterProducts);
-            sortFilter.addEventListener('change', filterProducts);
-            
-            // Close modals on escape
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    closeCartFunc();
-                    closeCheckout();
-                    closeMobileNavFunc();
-                    closeNewsletterModal();
-                }
-            });
-            
-            // Auto-hide notifications
-            notification.addEventListener('click', () => {
-                notification.classList.remove('active');
-            });
-        }
+                closeMobileNavFunc();
+                closeNewsletterModal();
+            }
+        });
+        
+        // Auto-hide notifications
+        notification.addEventListener('click', () => {
+            notification.classList.remove('active');
+        });
+        
+        console.log('Event listeners setup complete');
+    }
 
-        // ==============================================
-        // NAVIGATION FUNCTIONS
-        // ==============================================
-        function openMobileNav() {
-            mobileNav.classList.add('active');
-            cartOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+    // ==============================================
+    // NAVIGATION FUNCTIONS
+    // ==============================================
+    function openMobileNav() {
+        mobileNav.classList.add('active');
+        cartOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
 
-        function closeMobileNavFunc() {
-            mobileNav.classList.remove('active');
-            cartOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+    function closeMobileNavFunc() {
+        mobileNav.classList.remove('active');
+        cartOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
 
-        // ==============================================
-        // HERO SLIDER FUNCTIONS
-        // ==============================================
-        function startHeroSlider() {
-            heroSlideInterval = setInterval(() => {
-                currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
-                showHeroSlide(currentHeroSlide);
-            }, 5000);
-        }
+    // ==============================================
+    // HERO SLIDER FUNCTIONS
+    // ==============================================
+    function startHeroSlider() {
+        heroSlideInterval = setInterval(() => {
+            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+            showHeroSlide(currentHeroSlide);
+        }, 5000);
+    }
 
-        function showHeroSlide(index) {
-            heroSlides.forEach(slide => slide.classList.remove('active'));
-            heroDots.forEach(dot => dot.classList.remove('active'));
-            
-            heroSlides[index].classList.add('active');
-            heroDots[index].classList.add('active');
-            currentHeroSlide = index;
-            
-            // Reset interval
-            clearInterval(heroSlideInterval);
-            heroSlideInterval = setInterval(() => {
-                currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
-                showHeroSlide(currentHeroSlide);
-            }, 5000);
-        }
+    function showHeroSlide(index) {
+        heroSlides.forEach(slide => slide.classList.remove('active'));
+        heroDots.forEach(dot => dot.classList.remove('active'));
+        
+        heroSlides[index].classList.add('active');
+        heroDots[index].classList.add('active');
+        currentHeroSlide = index;
+        
+        clearInterval(heroSlideInterval);
+        heroSlideInterval = setInterval(() => {
+            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+            showHeroSlide(currentHeroSlide);
+        }, 5000);
+    }
 
-        // ==============================================
-        // CART FUNCTIONS
-        // ==============================================
-        function openCart() {
-            closeMobileNavFunc();
-            cartSidebar.classList.add('active');
-            cartOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+    // ==============================================
+    // CART FUNCTIONS
+    // ==============================================
+    function openCart() {
+        closeMobileNavFunc();
+        cartSidebar.classList.add('active');
+        cartOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
 
-        function closeCartFunc() {
-            cartSidebar.classList.remove('active');
-            cartOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+    function closeCartFunc() {
+        cartSidebar.classList.remove('active');
+        cartOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
 
-        function updateCartDisplay() {
-            const items = cartManager.cart.items;
-            const itemCount = cartManager.getItemCount();
-            const total = cartManager.getTotal();
-            
-            // Update cart count
-            cartCount.textContent = itemCount;
-            
-            // Update cart items
-            if (items.length === 0) {
-                cartItems.innerHTML = `
-                    <div class="cart-empty">
-                        <i class="fas fa-shopping-bag"></i>
-                        <h3>Your cart is empty</h3>
-                        <p>Add some products to get started!</p>
-                        <button class="btn btn-primary" onclick="closeCartFunc()" style="margin-top: 20px;">
-                            <i class="fas fa-shopping-bag"></i> Continue Shopping
-                        </button>
-                    </div>
-                `;
-                cartFooter.style.display = 'none';
-            } else {
-                cartItems.innerHTML = items.map(item => `
-                    <div class="cart-item" data-id="${item.productId}" data-size="${item.size}">
-                        <img src="${item.image || 'https://via.placeholder.com/80'}" alt="${item.name}" class="cart-item-image">
-                        <div class="cart-item-details">
-                            <h4 class="cart-item-title">${item.name}</h4>
-                            <div class="cart-item-size">Size: ${item.size}</div>
-                            <div class="cart-item-price">₦${formatPrice(item.price)}</div>
-                            <div class="cart-item-quantity">
-                                <button class="quantity-btn minus" data-id="${item.productId}" data-size="${item.size}">
-                                    <i class="fas fa-minus"></i>
-                                </button>
-                                <span>${item.quantity}</span>
-                                <button class="quantity-btn plus" data-id="${item.productId}" data-size="${item.size}">
-                                    <i class="fas fa-plus"></i>
-                                </button>
-                                <button class="remove-item" data-id="${item.productId}" data-size="${item.size}" title="Remove item">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
+    function updateCartDisplay() {
+        const items = cartManager.cart.items;
+        const itemCount = cartManager.getItemCount();
+        const total = cartManager.getTotal();
+        
+        cartCount.textContent = itemCount;
+        
+        if (items.length === 0) {
+            cartItems.innerHTML = `
+                <div class="cart-empty">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some products to get started!</p>
+                    <button class="btn btn-primary" onclick="closeCartFunc()" style="margin-top: 20px;">
+                        <i class="fas fa-shopping-bag"></i> Continue Shopping
+                    </button>
+                </div>
+            `;
+            cartFooter.style.display = 'none';
+        } else {
+            cartItems.innerHTML = items.map(item => `
+                <div class="cart-item" data-id="${item.productId}" data-size="${item.size}">
+                    <img src="${item.image || 'https://via.placeholder.com/80'}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <div class="cart-item-size">Size: ${item.size}</div>
+                        <div class="cart-item-price">₦${formatPrice(item.price)}</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn minus" data-id="${item.productId}" data-size="${item.size}">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn plus" data-id="${item.productId}" data-size="${item.size}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="remove-item" data-id="${item.productId}" data-size="${item.size}" title="Remove item">
+                                <i class="fas fa-trash"></i>
+                            </button>
                         </div>
                     </div>
-                `).join('');
-                
-                // Add event listeners to cart item buttons
-                document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                </div>
+            `).join('');
+            
+            // Add event listeners to cart items
+            setTimeout(() => {
+                cartItems.querySelectorAll('.quantity-btn.minus').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const productId = e.currentTarget.dataset.id;
                         const size = e.currentTarget.dataset.size;
@@ -2059,7 +2842,7 @@
                     });
                 });
                 
-                document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                cartItems.querySelectorAll('.quantity-btn.plus').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const productId = e.currentTarget.dataset.id;
                         const size = e.currentTarget.dataset.size;
@@ -2072,157 +2855,157 @@
                     });
                 });
                 
-                document.querySelectorAll('.remove-item').forEach(btn => {
+                cartItems.querySelectorAll('.remove-item').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const productId = e.currentTarget.dataset.id;
                         const size = e.currentTarget.dataset.size;
                         cartManager.removeItem(productId, size);
                     });
                 });
-                
-                cartFooter.style.display = 'block';
-            }
+            }, 100);
             
-            // Update total
-            cartTotal.textContent = `₦${formatPrice(total)}`;
+            cartFooter.style.display = 'block';
         }
+        
+        cartTotal.textContent = `₦${formatPrice(total)}`;
+    }
 
-        // ==============================================
-        // PRODUCTS FUNCTIONS
-        // ==============================================
-        async function loadProducts() {
-            showLoading(true);
+    // ==============================================
+    // PRODUCTS FUNCTIONS
+    // ==============================================
+    async function loadProducts() {
+        showLoading(true);
+        
+        try {
+            const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.PRODUCTS_ENDPOINT}`);
+            if (!response.ok) throw new Error('Failed to load products');
             
-            try {
-                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.PRODUCTS_ENDPOINT}`);
-                if (!response.ok) throw new Error('Failed to load products');
-                
-                products = await response.json();
-                await loadCategories();
-                renderProducts();
-                populateCategoryFilter();
-            } catch (error) {
-                console.error('Error loading products:', error);
-                showNotification('Failed to load products. Please try again later.', 'error');
-                
-                // Use sample products for demo
-                products = getSampleProducts();
-                renderProducts();
-                populateCategoryFilter();
-            } finally {
-                showLoading(false);
-            }
+            products = await response.json();
+            window.products = products; // Make available globally for cart manager
+            
+            await loadCategories();
+            renderProducts();
+            populateCategoryFilter();
+        } catch (error) {
+            console.error('Error loading products:', error);
+            showNotification('Failed to load products. Please try again later.', 'error');
+            
+            products = getSampleProducts();
+            window.products = products;
+            renderProducts();
+            populateCategoryFilter();
+        } finally {
+            showLoading(false);
         }
+    }
 
-        async function loadCategories() {
-            try {
-                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.CATEGORIES_ENDPOINT}`);
-                if (response.ok) {
-                    categories = await response.json();
+    async function loadCategories() {
+        try {
+            const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.CATEGORIES_ENDPOINT}`);
+            if (response.ok) {
+                categories = await response.json();
+            }
+        } catch (error) {
+            console.error('Error loading categories:', error);
+            const categorySet = new Set();
+            products.forEach(product => {
+                if (product.Category && product.Category.name) {
+                    categorySet.add(product.Category.name);
                 }
-            } catch (error) {
-                console.error('Error loading categories:', error);
-                // Extract categories from products
-                const categorySet = new Set();
-                products.forEach(product => {
-                    if (product.Category && product.Category.name) {
-                        categorySet.add(product.Category.name);
-                    }
-                });
-                categories = Array.from(categorySet).map(name => ({ name }));
-            }
-        }
-
-        function renderProducts(filteredProducts = products) {
-            if (products.length === 0) {
-                productsGrid.innerHTML = `
-                    <div style="text-align: center; padding: 40px; grid-column: 1 / -1;">
-                        <i class="fas fa-box-open" style="font-size: 60px; color: var(--medium-gray); margin-bottom: 20px;"></i>
-                        <h3>No products available</h3>
-                        <p>Check back later for new products!</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            productsGrid.innerHTML = '';
-            
-            (filteredProducts || products).forEach(product => {
-                const productCard = document.createElement('div');
-                productCard.className = 'product-card';
-                
-                const mainImage = product.ProductImages && product.ProductImages.length > 0 
-                    ? product.ProductImages[0].url 
-                    : 'https://via.placeholder.com/400x300?text=No+Image';
-                
-                const stockStatus = product.stock > 0 ? 'stock-in' : 'stock-out';
-                const stockText = product.stock > 0 ? 'In Stock' : 'Out of Stock';
-                const stockIcon = product.stock > 0 ? 'fas fa-check-circle' : 'fas fa-times-circle';
-                const isOutOfStock = product.stock === 0;
-                
-                // Get selected size for this product, default to 'M'
-                const selectedSize = selectedSizes[product.id] || 'M';
-                
-                // Check if this product (with any size) is already in cart
-                const cartItemsForProduct = cartManager.cart.items.filter(item => item.productId == product.id);
-                const totalInCart = cartItemsForProduct.reduce((total, item) => total + item.quantity, 0);
-                
-                productCard.innerHTML = `
-                    <img src="${mainImage}" alt="${product.name}" class="product-image">
-                    <div class="product-content">
-                        <h3 class="product-title">${product.name}</h3>
-                        <p class="product-description">${product.description || 'No description available'}</p>
-                        <div class="product-price">₦${formatPrice(product.price)}</div>
-                        <div class="product-stock">
-                            <i class="${stockIcon} stock-icon"></i>
-                            <span class="${stockStatus}">${stockText}</span>
-                            ${totalInCart > 0 ? `<br><small style="color: var(--accent-color);">(${totalInCart} in cart)</small>` : ''}
-                        </div>
-                        
-                        <!-- Size Selection -->
-                        <div class="size-selection">
-                            <label class="size-label">Select Size:</label>
-                            <div class="size-options" data-product-id="${product.id}">
-                                ${AVAILABLE_SIZES.map(size => `
-                                    <button type="button" class="size-option ${size === selectedSize ? 'selected' : ''}" 
-                                            data-size="${size}" ${isOutOfStock ? 'disabled' : ''}>
-                                        ${size}
-                                    </button>
-                                `).join('')}
-                            </div>
-                        </div>
-                        
-                        <button class="add-to-cart-btn" data-id="${product.id}" ${isOutOfStock ? 'disabled' : ''}>
-                            <i class="fas fa-cart-plus"></i>
-                            ${isOutOfStock ? 'Out of Stock' : (totalInCart > 0 ? 'Add More' : 'Add to Cart')}
-                        </button>
-                    </div>
-                `;
-                
-                productsGrid.appendChild(productCard);
             });
+            categories = Array.from(categorySet).map(name => ({ name }));
+        }
+    }
+
+    function renderProducts(filteredProducts = products) {
+        if (products.length === 0) {
+            productsGrid.innerHTML = `
+                <div style="text-align: center; padding: 40px; grid-column: 1 / -1;">
+                    <i class="fas fa-box-open" style="font-size: 60px; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                    <h3>No products available</h3>
+                    <p>Check back later for new products!</p>
+                </div>
+            `;
+            return;
+        }
+        
+        productsGrid.innerHTML = '';
+        
+        (filteredProducts || products).forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.setAttribute('data-product-id', product.id);
             
-            // Add event listeners to size selection buttons
+            const images = product.ProductImages || [];
+            const stockStatus = product.stock > 0 ? 'stock-in' : 'stock-out';
+            const stockText = product.stock > 0 ? 'In Stock' : 'Out of Stock';
+            const stockIcon = product.stock > 0 ? 'fas fa-check-circle' : 'fas fa-times-circle';
+            const isOutOfStock = product.stock === 0;
+            
+            const selectedSize = selectedSizes[product.id] || 'M';
+            
+            const cartItemsForProduct = cartManager.cart.items.filter(item => item.productId == product.id);
+            const totalInCart = cartItemsForProduct.reduce((total, item) => total + item.quantity, 0);
+            
+            productCard.innerHTML = `
+                <div class="product-gallery" data-product-id="${product.id}">
+                    <!-- Gallery will be created by JavaScript -->
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-description">${product.description || 'No description available'}</p>
+                    <div class="product-price">₦${formatPrice(product.price)}</div>
+                    <div class="product-stock">
+                        <i class="${stockIcon} stock-icon"></i>
+                        <span class="${stockStatus}">${stockText}</span>
+                        ${totalInCart > 0 ? `<br><small style="color: var(--accent-color);">(${totalInCart} in cart)</small>` : ''}
+                    </div>
+                    
+                    <!-- Size Selection -->
+                    <div class="size-selection">
+                        <label class="size-label">Select Size:</label>
+                        <div class="size-options" data-product-id="${product.id}">
+                            ${AVAILABLE_SIZES.map(size => `
+                                <button type="button" class="size-option ${size === selectedSize ? 'selected' : ''}" 
+                                        data-size="${size}" ${isOutOfStock ? 'disabled' : ''}>
+                                    ${size}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <button class="add-to-cart-btn" data-id="${product.id}" ${isOutOfStock ? 'disabled' : ''}>
+                        <i class="fas fa-cart-plus"></i>
+                        ${isOutOfStock ? 'Out of Stock' : (totalInCart > 0 ? 'Add More' : 'Add to Cart')}
+                    </button>
+                </div>
+            `;
+            
+            productsGrid.appendChild(productCard);
+            
+            // Create gallery for this product
+            const galleryContainer = productCard.querySelector('.product-gallery');
+            if (galleryContainer) {
+                productGalleryManager.createGallery(product.id, images, galleryContainer);
+            }
+        });
+        
+        // Add event listeners to product buttons
+        setTimeout(() => {
             document.querySelectorAll('.size-options').forEach(container => {
                 const productId = container.dataset.productId;
                 const sizeButtons = container.querySelectorAll('.size-option:not(:disabled)');
                 
                 sizeButtons.forEach(button => {
                     button.addEventListener('click', () => {
-                        // Remove selected class from all buttons in this container
                         sizeButtons.forEach(btn => btn.classList.remove('selected'));
-                        
-                        // Add selected class to clicked button
                         button.classList.add('selected');
-                        
-                        // Store selected size for this product
                         const size = button.dataset.size;
                         selectedSizes[productId] = size;
                     });
                 });
             });
             
-            // Add event listeners to add-to-cart buttons
             document.querySelectorAll('.add-to-cart-btn:not(:disabled)').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     const productId = e.currentTarget.dataset.id;
@@ -2234,416 +3017,472 @@
                     }
                 });
             });
-        }
+        }, 100);
+    }
 
-        function populateCategoryFilter() {
-            // Extract unique categories from products
-            const uniqueCategories = new Set();
-            
-            products.forEach(product => {
-                if (product.Category && product.Category.name) {
-                    uniqueCategories.add(product.Category.name);
+    function populateCategoryFilter() {
+        const uniqueCategories = new Set();
+        
+        products.forEach(product => {
+            if (product.Category && product.Category.name) {
+                uniqueCategories.add(product.Category.name);
+            }
+        });
+        
+        if (categories && categories.length > 0) {
+            categories.forEach(category => {
+                if (category.name) {
+                    uniqueCategories.add(category.name);
                 }
             });
-            
-            // Also add categories from categories endpoint if available
-            if (categories && categories.length > 0) {
-                categories.forEach(category => {
-                    if (category.name) {
-                        uniqueCategories.add(category.name);
-                    }
-                });
-            }
-            
-            // Convert to array and sort
-            const sortedCategories = Array.from(uniqueCategories).sort();
-            
-            // Populate the category filter
-            categoryFilter.innerHTML = `
-                <option value="all">All Categories</option>
-                ${sortedCategories.map(category => `
-                    <option value="${category}">${category}</option>
-                `).join('')}
-            `;
+        }
+        
+        const sortedCategories = Array.from(uniqueCategories).sort();
+        
+        categoryFilter.innerHTML = `
+            <option value="all">All Categories</option>
+            ${sortedCategories.map(category => `
+                <option value="${category}">${category}</option>
+            `).join('')}
+        `;
+    }
+
+    function filterProducts() {
+        const categoryValue = categoryFilter.value;
+        const sortBy = sortFilter.value;
+
+        let filteredProducts = [...products];
+
+        if (categoryValue !== 'all') {
+            filteredProducts = filteredProducts.filter(product => {
+                const categoryName = product.Category ? product.Category.name : '';
+                return categoryName === categoryValue;
+            });
         }
 
-        function filterProducts() {
-            const categoryValue = categoryFilter.value;
-            const sortBy = sortFilter.value;
-
-            let filteredProducts = [...products];
-
-            // Filter by category
-            if (categoryValue !== 'all') {
-                filteredProducts = filteredProducts.filter(product => {
-                    const categoryName = product.Category ? product.Category.name : '';
-                    return categoryName === categoryValue;
+        switch (sortBy) {
+            case 'price-low':
+                filteredProducts.sort((a, b) => a.price - b.price);
+                break;
+            case 'price-high':
+                filteredProducts.sort((a, b) => b.price - a.price);
+                break;
+            case 'name':
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                break;
+            case 'newest':
+            default:
+                filteredProducts.sort((a, b) => {
+                    const dateA = a.createdAt || a.created_at || 0;
+                    const dateB = b.createdAt || b.created_at || 0;
+                    return new Date(dateB) - new Date(dateA);
                 });
-            }
-
-            // Sort products
-            switch (sortBy) {
-                case 'price-low':
-                    filteredProducts.sort((a, b) => a.price - b.price);
-                    break;
-                case 'price-high':
-                    filteredProducts.sort((a, b) => b.price - a.price);
-                    break;
-                case 'name':
-                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
-                    break;
-                case 'newest':
-                default:
-                    filteredProducts.sort((a, b) => {
-                        const dateA = a.createdAt || a.created_at || 0;
-                        const dateB = b.createdAt || b.created_at || 0;
-                        return new Date(dateB) - new Date(dateA);
-                    });
-                    break;
-            }
-
-            renderProducts(filteredProducts);
+                break;
         }
 
-        // ==============================================
-        // NEWSLETTER FUNCTIONS
-        // ==============================================
-        async function handleNewsletterSubmit(e) {
-            e.preventDefault();
+        renderProducts(filteredProducts);
+    }
+
+    // ==============================================
+    // NEWSLETTER FUNCTIONS
+    // ==============================================
+    async function handleNewsletterSubmit(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('newsletterName').value.trim();
+        const email = document.getElementById('newsletterEmail').value.trim();
+        
+        if (!name || !email) {
+            showNotification('Please enter your name and email', 'warning');
+            return;
+        }
+        
+        if (!validateEmail(email)) {
+            showNotification('Please enter a valid email address', 'warning');
+            return;
+        }
+        
+        showLoading(true);
+        
+        try {
+            const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.NEWSLETTER_ENDPOINT}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, email })
+            });
             
-            const name = newsletterName.value.trim();
-            const email = newsletterEmail.value.trim();
-            
-            if (!name || !email) {
-                showNotification('Please enter your name and email', 'warning');
-                return;
-            }
-            
-            if (!validateEmail(email)) {
-                showNotification('Please enter a valid email address', 'warning');
-                return;
-            }
-            
-            showLoading(true);
-            
-            try {
-                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.NEWSLETTER_ENDPOINT}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ name, email })
-                });
+            if (response.ok) {
+                showNotification('Successfully subscribed to newsletter!', 'success');
+                localStorage.setItem('newsletter_shown', 'true');
+                closeNewsletterModal();
                 
-                if (response.ok) {
-                    showNotification('Successfully subscribed to newsletter!', 'success');
-                    localStorage.setItem('newsletter_shown', 'true');
-                    closeNewsletterModal();
-                    
-                    // Save email for checkout
-                    localStorage.setItem('user_email', email);
-                } else {
-                    throw new Error('Subscription failed');
-                }
-            } catch (error) {
-                console.error('Newsletter error:', error);
-                showNotification('Failed to subscribe. Please try again.', 'error');
-            } finally {
-                showLoading(false);
+                localStorage.setItem('user_email', email);
+            } else {
+                throw new Error('Subscription failed');
             }
+        } catch (error) {
+            console.error('Newsletter error:', error);
+            showNotification('Failed to subscribe. Please try again.', 'error');
+        } finally {
+            showLoading(false);
         }
+    }
 
-        function closeNewsletterModal() {
-            newsletterModal.classList.remove('active');
-            localStorage.setItem('newsletter_shown', 'true');
+    function closeNewsletterModal() {
+        newsletterModal.classList.remove('active');
+        localStorage.setItem('newsletter_shown', 'true');
+    }
+
+    // ==============================================
+    // CHECKOUT FUNCTIONS
+    // ==============================================
+    function openCheckout() {
+        if (cartManager.cart.items.length === 0) {
+            showNotification('Your cart is empty', 'error');
+            return;
         }
-
-        // ==============================================
-        // CHECKOUT FUNCTIONS
-        // ==============================================
-        function openCheckout() {
-            if (cartManager.cart.items.length === 0) {
-                showNotification('Your cart is empty', 'error');
-                return;
-            }
-            
-            closeCartFunc();
-            
-            // Populate checkout summary
-            const items = cartManager.cart.items;
-            const total = cartManager.getTotal();
-            
-            let summaryHTML = '<h3 style="margin-bottom: 15px;">Order Summary</h3>';
-            items.forEach(item => {
-                summaryHTML += `
-                    <div class="summary-item">
-                        <span>${item.name} (${item.size}) x ${item.quantity}</span>
-                        <span>₦${formatPrice(item.price * item.quantity)}</span>
-                    </div>
-                `;
-            });
-            
+        
+        closeCartFunc();
+        
+        const items = cartManager.cart.items;
+        const total = cartManager.getTotal();
+        const shippingCost = locationManager.addressType === 'nigeria' ? 3700 : 15700;
+        const totalWithShipping = total + shippingCost;
+        
+        let summaryHTML = '<h3 style="margin-bottom: 15px;">Order Summary</h3>';
+        items.forEach(item => {
             summaryHTML += `
                 <div class="summary-item">
-                    <span>Subtotal</span>
-                    <span>₦${formatPrice(total)}</span>
-                </div>
-                <div class="summary-item">
-                    <span>Shipping</span>
-                    <span>₦1,500</span>
-                </div>
-                <div class="summary-item summary-total">
-                    <span>Total Amount</span>
-                    <span>₦${formatPrice(total + 1500)}</span>
+                    <span>${item.name} (${item.size}) x ${item.quantity}</span>
+                    <span>₦${formatPrice(item.price * item.quantity)}</span>
                 </div>
             `;
-            
-            checkoutSummary.innerHTML = summaryHTML;
-            
-            // Open modal
-            checkoutModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            
-            // Auto-fill email if available
-            const savedEmail = localStorage.getItem('user_email');
-            if (savedEmail) {
-                document.getElementById('checkoutEmail').value = savedEmail;
-            }
+        });
+        
+        summaryHTML += `
+            <div class="summary-item">
+                <span>Subtotal</span>
+                <span>₦${formatPrice(total)}</span>
+            </div>
+            <div class="summary-item">
+                <span>Shipping</span>
+                <span>₦${formatPrice(shippingCost)}</span>
+            </div>
+            <div class="summary-item summary-total">
+                <span>Total Amount</span>
+                <span>₦${formatPrice(totalWithShipping)}</span>
+            </div>
+        `;
+        
+        checkoutSummary.innerHTML = summaryHTML;
+        
+        checkoutModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Pre-fill email if available
+        const savedEmail = localStorage.getItem('user_email');
+        if (savedEmail) {
+            document.getElementById('checkoutEmail').value = savedEmail;
         }
+        
+        // Reset button state
+        payNowBtn.disabled = false;
+        payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+    }
 
-        function closeCheckout() {
-            checkoutModal.classList.remove('active');
-            document.body.style.overflow = '';
-            checkoutForm.reset();
+    function closeCheckout() {
+        checkoutModal.classList.remove('active');
+        document.body.style.overflow = '';
+        
+        // Reset form and address type
+        checkoutForm.reset();
+        addressTypeNigeria.checked = true;
+        locationManager.switchAddressType('nigeria');
+        
+        // Reset button state
+        payNowBtn.disabled = false;
+        payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+    }
+
+    async function handleCheckoutSubmit(e) {
+        console.log('Checkout form submitted');
+        
+        // Prevent double submission
+        if (payNowBtn.disabled) {
+            console.log('Button already clicked, preventing double submission');
+            return;
         }
-
-        async function handleCheckoutSubmit(e) {
-            e.preventDefault();
-            
-            // Validate form
-            const name = document.getElementById('checkoutName').value.trim();
-            const email = document.getElementById('checkoutEmail').value.trim();
-            const phone = document.getElementById('checkoutPhone').value.trim();
-            const address = document.getElementById('checkoutAddress').value.trim();
-            
-            if (!name || !email || !phone || !address) {
-                showNotification('Please fill in all fields', 'error');
-                return;
-            }
-            
-            if (!validateEmail(email)) {
-                showNotification('Please enter a valid email address', 'error');
-                return;
-            }
-            
-            if (phone.length < 10) {
-                showNotification('Please enter a valid phone number', 'error');
-                return;
-            }
-            
-            // Save email for next time
-            localStorage.setItem('user_email', email);
-            
-            // Prepare order data
-            const orderData = {
-                userName: name,
-                email: email,
-                phone: phone,
-                address: address,
-                cartItems: cartManager.cart.items,
-                totalAmount: cartManager.getTotal() + 1500 // Add shipping
-            };
-            
-            // Initialize payment
-            await initializePayment(orderData);
+        
+        // Disable button to prevent double clicks
+        payNowBtn.disabled = true;
+        payNowBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        
+        // Validate form
+        const name = document.getElementById('checkoutName').value.trim();
+        const email = document.getElementById('checkoutEmail').value.trim();
+        const phone = document.getElementById('checkoutPhone').value.trim();
+        const street = document.getElementById('checkoutStreet').value.trim();
+        
+        if (!name || !email || !phone || !street) {
+            showNotification('Please fill in all required fields', 'error');
+            payNowBtn.disabled = false;
+            payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+            return;
         }
-
-        async function initializePayment(orderData) {
-            showLoading(true);
-            payNowBtn.disabled = true;
-            payNowBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        
+        if (!validateEmail(email)) {
+            showNotification('Please enter a valid email address', 'error');
+            payNowBtn.disabled = false;
+            payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+            return;
+        }
+        
+        if (!validatePhone(phone)) {
+            showNotification('Please enter a valid phone number (10-15 digits)', 'error');
+            payNowBtn.disabled = false;
+            payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+            return;
+        }
+        
+        // Validate address based on type
+        if (locationManager.addressType === 'nigeria') {
+            const state = document.getElementById('checkoutStateNG').value;
+            const lga = document.getElementById('checkoutCityNG').value;
             
-            try {
-                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ORDERS_ENDPOINT}/init`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(orderData)
-                });
-                
-                if (!response.ok) {
-                    const error = await response.json();
-                    throw new Error(error.error || 'Payment initialization failed');
-                }
-                
-                const result = await response.json();
-                
-                // Redirect to Paystack payment page
-                if (result.authorization_url) {
-                    // Clear cart
-                    cartManager.clearCart();
-                    
-                    // Close modal
-                    closeCheckout();
-                    
-                    // Show success message
-                    showNotification('Redirecting to secure payment page...', 'success');
-                    
-                    // Redirect to Paystack after a short delay
-                    setTimeout(() => {
-                        window.location.href = result.authorization_url;
-                    }, 1500);
-                } else {
-                    throw new Error('No payment URL received');
-                }
-                
-            } catch (error) {
-                console.error('Payment error:', error);
-                showNotification(error.message || 'Payment failed. Please try again.', 'error');
-            } finally {
-                showLoading(false);
+            if (!state) {
+                showNotification('Please select your state', 'error');
                 payNowBtn.disabled = false;
                 payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+                return;
             }
-        }
-
-        // ==============================================
-        // PAYSTACK CALLBACK HANDLER
-        // ==============================================
-        async function handlePaystackCallback() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const reference = urlParams.get('reference');
-            const status = urlParams.get('status');
             
-            if (reference) {
-                showLoading(true);
-                
-                try {
-                    // Verify payment with our backend
-                    const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ORDERS_ENDPOINT}/verify-payment?reference=${reference}`);
-                    
-                    if (response.ok) {
-                        const result = await response.json();
-                        
-                        if (result.success || result.status === 'success') {
-                            // Show success message
-                            showNotification('🎉 Payment successful! Thank you for your order.', 'success');
-                            
-                            // Clear cart (just in case)
-                            cartManager.clearCart();
-                        } else {
-                            showNotification('Payment verification failed. Please contact support.', 'error');
-                        }
-                    } else {
-                        throw new Error('Payment verification failed');
-                    }
-                    
-                    // Clear URL parameters
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                    
-                } catch (error) {
-                    console.error('Verification error:', error);
-                    showNotification('Unable to verify payment. Please check your email for confirmation.', 'warning');
-                } finally {
-                    showLoading(false);
-                }
+            if (!lga) {
+                showNotification('Please select your LGA', 'error');
+                payNowBtn.disabled = false;
+                payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+                return;
+            }
+        } else {
+            const country = document.getElementById('checkoutCountryInt').value;
+            const state = document.getElementById('checkoutStateInt').value.trim();
+            const city = document.getElementById('checkoutCityInt').value.trim();
+            
+            if (!country) {
+                showNotification('Please select your country', 'error');
+                payNowBtn.disabled = false;
+                payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+                return;
+            }
+            
+            if (!state) {
+                showNotification('Please enter your state/province', 'error');
+                payNowBtn.disabled = false;
+                payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+                return;
+            }
+            
+            if (!city) {
+                showNotification('Please enter your city', 'error');
+                payNowBtn.disabled = false;
+                payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+                return;
             }
         }
-
-        // ==============================================
-        // SAMPLE PRODUCTS FOR DEMO
-        // ==============================================
-        function getSampleProducts() {
-            return [
-                {
-                    id: 1,
-                    name: "Premium T-Shirt",
-                    description: "100% cotton premium t-shirt with modern fit",
-                    price: 4500,
-                    stock: 50,
-                    Category: { name: "T-Shirts" },
-                    ProductImages: [{ url: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }]
+        
+        // Save email for future use
+        localStorage.setItem('user_email', email);
+        
+        // Prepare order data
+        const addressData = locationManager.getAddressData();
+        const address = locationManager.getFullAddress();
+        const shippingCost = locationManager.addressType === 'nigeria' ? 3700 : 15700;
+        const totalAmount = cartManager.getTotal() + shippingCost;
+        
+        const orderData = {
+            userName: name,
+            email: email,
+            phone: phone,
+            address: address,
+            addressData: addressData,
+            cartItems: cartManager.cart.items,
+            totalAmount: totalAmount,
+            sessionId: cartManager.cart.sessionId
+        };
+        
+        console.log('Submitting order:', orderData);
+        
+        showLoading(true);
+        
+        try {
+            const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ORDERS_ENDPOINT}/init`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
                 },
-                {
-                    id: 2,
-                    name: "Designer Jeans",
-                    description: "Slim fit designer jeans with premium denim",
-                    price: 12000,
-                    stock: 25,
-                    Category: { name: "Jeans" },
-                    ProductImages: [{ url: "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }]
-                },
-                {
-                    id: 3,
-                    name: "Casual Blazer",
-                    description: "Modern casual blazer for formal occasions",
-                    price: 25000,
-                    stock: 15,
-                    Category: { name: "Blazers" },
-                    ProductImages: [{ url: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }]
-                },
-                {
-                    id: 4,
-                    name: "Summer Dress",
-                    description: "Lightweight summer dress with floral pattern",
-                    price: 8500,
-                    stock: 30,
-                    Category: { name: "Dresses" },
-                    ProductImages: [{ url: "https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }]
-                },
-                {
-                    id: 5,
-                    name: "Leather Jacket",
-                    description: "Genuine leather jacket with premium finish",
-                    price: 35000,
-                    stock: 10,
-                    Category: { name: "Jackets" },
-                    ProductImages: [{ url: "https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }]
-                },
-                {
-                    id: 6,
-                    name: "Sport Sneakers",
-                    description: "Comfortable sport sneakers for daily wear",
-                    price: 15000,
-                    stock: 0,
-                    Category: { name: "Footwear" },
-                    ProductImages: [{ url: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }]
-                }
-            ];
+                body: JSON.stringify(orderData)
+            });
+            
+            if (!response.ok) {
+                const errorText = await response.text();
+                console.error('Server error:', errorText);
+                throw new Error(`Payment initialization failed: ${response.status}`);
+            }
+            
+            const result = await response.json();
+            console.log('Payment initialization response:', result);
+            
+            if (result.authorization_url) {
+                showNotification('Redirecting to secure payment page...', 'success');
+                
+                // Clear cart
+                cartManager.clearCart();
+                
+                // Redirect to payment page
+                setTimeout(() => {
+                    window.location.href = result.authorization_url;
+                }, 1500);
+                
+            } else if (result.error) {
+                throw new Error(result.error);
+            } else {
+                throw new Error('No payment URL received from server');
+            }
+            
+        } catch (error) {
+            console.error('Payment initialization error:', error);
+            showNotification(error.message || 'Payment failed. Please try again.', 'error');
+            
+            // Re-enable button
+            payNowBtn.disabled = false;
+            payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+        } finally {
+            showLoading(false);
         }
+    }
 
-        // ==============================================
-        // PAYSTACK PAYMENT FLOW EXPLANATION
-        // ==============================================
-        /*
-        PAYSTACK INTEGRATION FLOW:
+    // ==============================================
+    // PAYSTACK CALLBACK HANDLER
+    // ==============================================
+    async function handlePaystackCallback() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const reference = urlParams.get('reference');
+        const status = urlParams.get('status');
         
-        1. User fills checkout form → submits to /orders/init
-        2. Backend creates order, calls Paystack /transaction/initialize
-        3. Paystack returns payment URL → user redirected to Paystack
-        4. User pays on Paystack → redirected back to our site with ?reference=xxxx
-        5. Our frontend calls /orders/verify-payment?reference=xxxx
-        6. Backend verifies with Paystack → updates order status
-        7. Paystack ALSO sends webhook to /orders/paystack-webhook (backend-to-backend)
-        
-        YOUR BACKEND ENDPOINTS NEEDED:
-        - POST /orders/init → creates order, initializes Paystack
-        - GET /orders/verify-payment → verifies payment from frontend
-        - POST /orders/paystack-webhook → receives webhook from Paystack
-        
-        PAYSTACK DASHBOARD SETTINGS:
-        - Callback URL: http://localhost:5000/orders/verify-payment
-        - Webhook URL: http://localhost:5000/orders/paystack-webhook
-        
-        TEST WITH PAYSTACK TEST CARDS:
-        - Card: 408 408 408 408 4081
-        - Expiry: any future date
-        - CVV: 408
-        - PIN: 0000
-        - OTP: 123456
-        */
-    </script>
-</body>
-</html>
+        if (reference) {
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ORDERS_ENDPOINT}/verify-payment?reference=${reference}`);
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    
+                    if (result.success || result.status === 'success') {
+                        showNotification('🎉 Payment successful! Thank you for your order.', 'success');
+                        cartManager.clearCart();
+                    } else {
+                        showNotification('Payment verification failed. Please contact support.', 'error');
+                    }
+                } else {
+                    throw new Error('Payment verification failed');
+                }
+                
+                // Clean URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+                
+            } catch (error) {
+                console.error('Verification error:', error);
+                showNotification('Unable to verify payment. Please check your email for confirmation.', 'warning');
+            } finally {
+                showLoading(false);
+            }
+        }
+    }
+
+    // ==============================================
+    // SAMPLE PRODUCTS FOR DEMO
+    // ==============================================
+    function getSampleProducts() {
+        return [
+            {
+                id: 1,
+                name: "Premium T-Shirt",
+                description: "100% cotton premium t-shirt with modern fit",
+                price: 4500,
+                stock: 50,
+                Category: { name: "T-Shirts" },
+                ProductImages: [
+                    { url: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Designer Jeans",
+                description: "Slim fit designer jeans with premium denim",
+                price: 12000,
+                stock: 25,
+                Category: { name: "Jeans" },
+                ProductImages: [
+                    { url: "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Casual Blazer",
+                description: "Modern casual blazer for formal occasions",
+                price: 25000,
+                stock: 15,
+                Category: { name: "Blazers" },
+                ProductImages: [
+                    { url: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1594938374187-8b6b3b5c6c6b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Summer Dress",
+                description: "Lightweight summer dress with floral pattern",
+                price: 8500,
+                stock: 30,
+                Category: { name: "Dresses" },
+                ProductImages: [
+                    { url: "https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Leather Jacket",
+                description: "Genuine leather jacket with premium finish",
+                price: 35000,
+                stock: 10,
+                Category: { name: "Jackets" },
+                ProductImages: [
+                    { url: "https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }
+                ]
+            },
+            {
+                id: 6,
+                name: "Sport Sneakers",
+                description: "Comfortable sport sneakers for daily wear",
+                price: 15000,
+                stock: 0,
+                Category: { name: "Footwear" },
+                ProductImages: [
+                    { url: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" },
+                    { url: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" }
+                ]
+            }
+        ];
+    }
+</script>
 
